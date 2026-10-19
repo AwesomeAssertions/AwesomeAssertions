@@ -114,6 +114,17 @@ internal static class Guard
             throw new ArgumentOutOfRangeException(paramName, "The value must be non-negative.");
         }
     }
+#if NET
+
+    public static void ThrowIfArgumentIsNegative<T>(T value, [CallerArgumentExpression(nameof(value))] string paramName = "")
+        where T : System.Numerics.INumber<T>
+    {
+        if (value < T.Zero)
+        {
+            throw new ArgumentOutOfRangeException(paramName, "The value must be non-negative.");
+        }
+    }
+#endif
 
     /// <summary>
     /// Workaround to make dotnet_code_quality.null_check_validation_methods work
