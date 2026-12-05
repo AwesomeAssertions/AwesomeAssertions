@@ -424,4 +424,54 @@ public partial class NumericAssertionSpecs
                 .WithMessage("Expected float.NaN to be 3.4F, but found NaN.");
         }
     }
+
+    public class FloatingPointInfinity
+    {
+        [Fact]
+        public void When_infinity_is_compared_to_a_finite_value_no_difference_should_be_shown()
+        {
+            double value = double.PositiveInfinity;
+
+            Action act = () => value.Should().Be(3.4D);
+
+            act.Should().Throw<XunitException>()
+                .WithMessage("Expected value to be 3.4, but found Double.PositiveInfinity.");
+        }
+
+        [Fact]
+        public void When_a_finite_value_is_compared_to_infinity_no_difference_should_be_shown()
+        {
+            Action act = () => 3.4D.Should().Be(double.PositiveInfinity);
+
+            act.Should().Throw<XunitException>()
+                .WithMessage("Expected 3.4D to be Double.PositiveInfinity, but found 3.4.");
+        }
+
+        [Fact]
+        public void When_negative_infinity_is_compared_to_positive_infinity_no_difference_should_be_shown()
+        {
+            Action act = () => double.NegativeInfinity.Should().Be(double.PositiveInfinity);
+
+            act.Should().Throw<XunitException>()
+                .WithMessage("Expected double.NegativeInfinity to be Double.PositiveInfinity, but found Double.NegativeInfinity.");
+        }
+
+        [Fact]
+        public void When_positive_infinity_is_compared_with_BeLessThan_to_positive_infinity_no_difference_should_be_shown()
+        {
+            Action act = () => double.PositiveInfinity.Should().BeLessThan(double.PositiveInfinity);
+
+            act.Should().Throw<XunitException>()
+                .WithMessage("Expected double.PositiveInfinity to be less than Double.PositiveInfinity, but found Double.PositiveInfinity.");
+        }
+
+        [Fact]
+        public void When_float_infinity_is_compared_to_a_finite_value_no_difference_should_be_shown()
+        {
+            Action act = () => float.PositiveInfinity.Should().Be(3.4F);
+
+            act.Should().Throw<XunitException>()
+                .WithMessage("Expected float.PositiveInfinity to be 3.4F, but found Single.PositiveInfinity.");
+        }
+    }
 }

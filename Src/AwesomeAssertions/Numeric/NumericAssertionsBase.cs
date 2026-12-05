@@ -490,6 +490,8 @@ public abstract class NumericAssertionsBase<T, TSubject, TAssertions>
 
     private protected virtual bool IsNaN(T value) => false;
 
+    private protected virtual bool IsInfinity(T value) => false;
+
     /// <summary>
     /// A method to generate additional information upon comparison failures.
     /// </summary>
@@ -505,7 +507,7 @@ public abstract class NumericAssertionsBase<T, TSubject, TAssertions>
     {
         const string noDifferenceMessage = ".";
 
-        if (Subject is not T subject || expected is not { } expectedValue || IsNaN(subject) || IsNaN(expectedValue))
+        if (Subject is not T subject || expected is not { } expectedValue || IsNaN(subject) || IsNaN(expectedValue) || IsInfinity(subject) || IsInfinity(expectedValue))
         {
             return noDifferenceMessage;
         }

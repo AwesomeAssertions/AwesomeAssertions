@@ -17,6 +17,8 @@ internal class NullableSingleAssertions : NullableNumericAssertions<float>
 
     private protected override bool IsNaN(float value) => float.IsNaN(value);
 
+    private protected override bool IsInfinity(float value) => float.IsInfinity(value);
+
     private protected override string CalculateDifferenceForFailureMessage(float subject, float expected)
     {
         float difference = subject - expected;
