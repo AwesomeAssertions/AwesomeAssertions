@@ -17,6 +17,8 @@ internal class DoubleAssertions : NumericAssertions<double>
 
     private protected override bool IsNaN(double value) => double.IsNaN(value);
 
+    private protected override bool IsInfinity(double value) => double.IsInfinity(value);
+
     private protected override string CalculateDifferenceForFailureMessage(double subject, double expected)
     {
         var difference = subject - expected;
