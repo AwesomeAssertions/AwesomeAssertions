@@ -24,9 +24,7 @@ public static class FindAssembly
 
 #if NET
         private static byte[] FromHexString(string chars)
-            => chars is null
-            ? null
-            : Convert.FromHexString(chars);
+            => chars is null ? null : Convert.FromHexString(chars);
 #else
         private static byte[] FromHexString(string chars)
         {
