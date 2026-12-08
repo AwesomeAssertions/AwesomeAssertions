@@ -15,10 +15,10 @@ public record Pathway
     public delegate string GetDescription(string pathAndName);
 
     private readonly string path = string.Empty;
+    private readonly GetDescription getDescription;
+
     private string name = string.Empty;
     private string pathAndName;
-
-    private readonly GetDescription getDescription;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Pathway"/> class with the specified path and name and a factory
