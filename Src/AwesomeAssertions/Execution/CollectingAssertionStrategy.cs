@@ -37,7 +37,7 @@ internal class CollectingAssertionStrategy : IAssertionStrategy
             var builder = new StringBuilder();
             builder.AppendJoin(Environment.NewLine, failureMessages).AppendLine();
 
-            if (context.Any())
+            if (context.Count > 0)
             {
                 foreach (KeyValuePair<string, object> pair in context)
                 {
