@@ -15,5 +15,8 @@
      to Microsoft.Testing.Extensions.CodeCoverage and Microsoft.Testing.Extensions.TrxReport -->
     <PackageReference Include="TUnit" Version="1.90.2" />
   </ItemGroup>
-
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <!-- Replace the implicitly referenced version by Microsoft.Testing.Extensions.CodeCoverage which has known vulnerabilities, with a fixed version -->
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+  </ItemGroup>
 </Project>
