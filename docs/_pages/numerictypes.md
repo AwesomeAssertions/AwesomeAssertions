@@ -73,3 +73,18 @@ To assert that a value matches one of the provided values, you can do this (work
 ```csharp
 value.Should().BeOneOf(new[] { 3, 6 });
 ```
+
+Version 10 adds support for `INumber<T>` when targeting .NET8 or greater, which makes all numeric assertions available also for newer numeric types:
+
+```csharp
+var intValue = (Int128)2;
+intValue.Should().BeCloseTo(Int128.One, (Int128)2);
+
+var bigValue = System.Numerics.BigInteger.Pow(10, 100);
+bigValue.Should().BeCloseTo(bigValue + 1, 1);
+
+Decimal64 decValue = Decimal64.Zero;
+decValue.Should().BeApproximately(Decimal64.Zero, (Decimal64)0.1);
+
+Half.NaN.Should().BeNaN();
+```
