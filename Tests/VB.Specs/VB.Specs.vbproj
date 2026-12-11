@@ -11,6 +11,11 @@
     <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.2" />
     <PackageReference Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
+  
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <!-- Replace the implicitly referenced version by Microsoft.Testing.Extensions.CodeCoverage which has known vulnerabilities, with a fixed version -->
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Src\AwesomeAssertions\AwesomeAssertions.csproj" />

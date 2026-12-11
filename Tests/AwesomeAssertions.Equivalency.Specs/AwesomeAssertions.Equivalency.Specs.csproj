@@ -12,6 +12,11 @@
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="System.Collections.Immutable" Version="11.0.0" />
   </ItemGroup>
+  
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472' OR '$(TargetFramework)' == 'net8.0'">
+    <!-- Replace the implicitly referenced version by Microsoft.Testing.Extensions.CodeCoverage which has known vulnerabilities, with a fixed version -->
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
