@@ -9,7 +9,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.2" />
-    <PackageReference Include="xunit.v3.core" Version="4.0.3" />
+    <PackageReference Include="xunit.v3.core" Version="4.0.4" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472' OR '$(TargetFramework)' == 'net8.0'">
     <!-- Replace the implicitly referenced version by Microsoft.Testing.Extensions.CodeCoverage which has known vulnerabilities, with a fixed version -->
