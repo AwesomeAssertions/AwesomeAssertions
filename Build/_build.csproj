@@ -21,5 +21,7 @@
       Keep this reference also when Fallout has catched up with the version, because we do repeatedly run into this same problem.
     -->
     <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <!-- Explicitly reference to use package without known vulnerabilities -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 </Project>
