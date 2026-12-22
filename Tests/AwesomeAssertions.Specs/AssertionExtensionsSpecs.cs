@@ -208,6 +208,21 @@ public class AssertionExtensionsSpecs
             .Which.Should().NotBeDecoratedWith<NotNullAttribute>();
     }
 
+    [Theory]
+    [InlineData(typeof(string), true)]
+    [InlineData(typeof(int?), true)]
+    [InlineData(typeof(int), false)]
+#if NET
+    [InlineData(typeof(char), false)]
+#endif
+    public void Should_method_annotation_selection_accounts_for_parameter_type(Type parameterType, bool requiresNotNullAttribute)
+    {
+        MethodInfo method = GetAllShouldMethods()
+            .Single(m => m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == parameterType);
+
+        IsReferenceOrNullableTypeAssertion(method).Should().Be(requiresNotNullAttribute);
+    }
+
     [Fact]
     public void Should_methods_are_annotated_with_return_notnull_attribute()
     {
@@ -248,7 +263,7 @@ public class AssertionExtensionsSpecs
         m.GetParameters()[0].ParameterType.IsAssignableToOpenGeneric(typeof(Nullable<>));
 
     private static bool IsReferenceOrNullableTypeAssertion(MethodInfo m) =>
-        ReturnsReferenceTypeAssertions(m) || IsNullableTypeAssertion(m);
+        (ReturnsReferenceTypeAssertions(m) && !m.GetParameters()[0].ParameterType.IsValueType) || IsNullableTypeAssertion(m);
 
     private static bool IsGuardOverload(MethodInfo m) =>
         m.ReturnType == typeof(void) && m.IsDefined(typeof(ObsoleteAttribute));
