@@ -2,6 +2,7 @@ changelog:
   exclude:
     labels:
       - changelog-ignore
+      - dependencies
     authors: [ ]
   categories:
     - title: Breaking Changes
@@ -24,9 +25,6 @@ changelog:
     - title: Documentation
       labels:
         - "documentation"
-    - title: Dependencies (move to the last)
-      labels:
-        - "dependencies"
     - title: Others
       labels: 
         - "*"
