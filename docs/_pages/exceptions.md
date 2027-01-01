@@ -108,15 +108,15 @@ Talking about the `async` keyword, you can also verify that an asynchronously ex
 
 ```csharp
 var act = () => asyncObject.ThrowAsync<ArgumentException>();
-await act.Should().ThrowAsync<InvalidOperationException>();
-await act.Should().NotThrowAsync();
+await act.Should().Throw<InvalidOperationException>();
+await act.Should().NotThrow();
 ```
 
 Alternatively, you can use the `Awaiting` method like this:
 
 ```csharp
 var act = asyncObject.Awaiting(x => x.ThrowAsync<ArgumentException>());
-await act.Should().ThrowAsync<ArgumentException>();
+await act.Should().Throw<ArgumentException>();
 ```
 
 Both give you the same results, so it's just a matter of personal preference.
@@ -126,7 +126,7 @@ The asynchronous assertions can be chained in the same way as the synchronous on
 ```csharp
 var act = () => asyncObject.ThrowAsync(new InvalidOperationException("outer", new ArgumentException("inner")));
 
-await act.Should().ThrowAsync<InvalidOperationException>()
+await act.Should().Throw<InvalidOperationException>()
     .WithInnerException<ArgumentException>()
     .WithMessage("inner");
 ```
@@ -154,8 +154,8 @@ var act = async () =>
     await Task.CompletedTask;
 };
 
-await act.Should().ThrowAsync<ArgumentException>();
-await act.Should().NotThrowAfterAsync(2.Seconds(), 100.Milliseconds());
+await act.Should().Throw<ArgumentException>();
+await act.Should().NotThrowAfter(2.Seconds(), 100.Milliseconds());
 ```
 
 If you prefer single-statement assertions, consider using the `FluentActions` static class, which has `Invoking`, `Awaiting`, and `Enumerating` methods:
@@ -178,6 +178,6 @@ Invoking(() => MyClass.Create(null)).Should().Throw<ArgumentNullException>();
 
 .NET 4.0 and later includes the `AggregateException` type. This exception type is typically thrown by methods which return either `Task` or `Task<TResult>` and are executed synchronously, instead of using `async` and `await`. This type contains a collection of inner exceptions which are aggregated.
 
-Methods such as `Throw<TException>`, `ThrowAsync<TException>`, `NotThrow<TException>` and `NotThrowAsync<TException>` described above will also work for exceptions that are aggregated, whether or not you are asserting on the actual `AggregateException` or any of its (nested) aggregated exceptions.
+Methods such as `Throw<TException>` and `NotThrow<TException>` described above, both synchronous and asynchronous, will also work for exceptions that are aggregated, whether or not you are asserting on the actual `AggregateException` or any of its (nested) aggregated exceptions.
 
-However, the `ThrowExactly<TException>` and `ThrowExactlyAsync<TException>` methods will only work for exceptions that aren't aggregated. If you are asserting that an exception type other than `AggregateException` is thrown, an `AggregateException` must not be thrown, even if it contains an inner exception of the asserted type.
+However, the `ThrowExactly<TException>` method will only work for exceptions that aren't aggregated. If you are asserting that an exception type other than `AggregateException` is thrown, an `AggregateException` must not be thrown, even if it contains an inner exception of the asserted type.

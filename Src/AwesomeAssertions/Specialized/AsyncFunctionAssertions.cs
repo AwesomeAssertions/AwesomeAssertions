@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -51,7 +52,7 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndConstraint<TAssertions>> NotCompleteWithinAsync(TimeSpan timeSpan,
+    public async Task<AndConstraint<TAssertions>> NotCompleteWithin(TimeSpan timeSpan,
         [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
     {
         assertionChain
@@ -78,6 +79,25 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
     }
 
     /// <summary>
+    /// Asserts that the current <typeparamref name="TTask"/> will not complete within the specified time.
+    /// </summary>
+    /// <param name="timeSpan">The allowed time span for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="NotCompleteWithin"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndConstraint<TAssertions>> NotCompleteWithinAsync(TimeSpan timeSpan,
+        [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        => NotCompleteWithin(timeSpan, because, becauseArgs);
+
+    /// <summary>
     /// Asserts that the current <see cref="Func{Task}"/> throws an exception of the exact type <typeparamref name="TException"/> (and not a derived exception type).
     /// </summary>
     /// <typeparam name="TException">The type of exception expected to be thrown.</typeparam>
@@ -91,12 +111,35 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
     /// <returns>
     /// Returns an object that allows asserting additional members of the thrown exception.
     /// </returns>
-    public ExceptionAssertionsTask<TException> ThrowExactlyAsync<TException>(
+    public ExceptionAssertionsTask<TException> ThrowExactly<TException>(
         [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
         where TException : Exception
     {
         return new ExceptionAssertionsTask<TException>(ThrowExactlyCoreAsync<TException>(because, becauseArgs));
     }
+
+    /// <summary>
+    /// Asserts that the current <see cref="Func{Task}"/> throws an exception of the exact type <typeparamref name="TException"/> (and not a derived exception type).
+    /// </summary>
+    /// <typeparam name="TException">The type of exception expected to be thrown.</typeparam>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <returns>
+    /// Returns an object that allows asserting additional members of the thrown exception.
+    /// </returns>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="ThrowExactly{TException}"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public ExceptionAssertionsTask<TException> ThrowExactlyAsync<TException>(
+        [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        where TException : Exception
+        => ThrowExactly<TException>(because, becauseArgs);
 
     private async Task<ExceptionAssertions<TException>> ThrowExactlyCoreAsync<TException>(
         string because, object[] becauseArgs)
@@ -140,12 +183,32 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public ExceptionAssertionsTask<TException> ThrowAsync<TException>(
+    public ExceptionAssertionsTask<TException> Throw<TException>(
         [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
         where TException : Exception
     {
         return new ExceptionAssertionsTask<TException>(ThrowCoreAsync<TException>(because, becauseArgs));
     }
+
+    /// <summary>
+    /// Asserts that the current <see cref="Func{Task}"/> throws an exception of type <typeparamref name="TException"/>.
+    /// </summary>
+    /// <typeparam name="TException">The type of exception expected to be thrown.</typeparam>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="Throw{TException}"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public ExceptionAssertionsTask<TException> ThrowAsync<TException>(
+        [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        where TException : Exception
+        => Throw<TException>(because, becauseArgs);
 
     private async Task<ExceptionAssertions<TException>> ThrowCoreAsync<TException>(
         string because, object[] becauseArgs)
@@ -178,12 +241,34 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public ExceptionAssertionsTask<TException> ThrowWithinAsync<TException>(TimeSpan timeSpan,
+    public ExceptionAssertionsTask<TException> ThrowWithin<TException>(TimeSpan timeSpan,
         [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
         where TException : Exception
     {
         return new ExceptionAssertionsTask<TException>(ThrowWithinCoreAsync<TException>(timeSpan, because, becauseArgs));
     }
+
+    /// <summary>
+    /// Asserts that the current <see cref="Func{Task}"/> throws an exception of type <typeparamref name="TException"/>
+    /// within a specific timeout.
+    /// </summary>
+    /// <typeparam name="TException">The type of exception expected to be thrown.</typeparam>
+    /// <param name="timeSpan">The allowed time span for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="ThrowWithin{TException}"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public ExceptionAssertionsTask<TException> ThrowWithinAsync<TException>(TimeSpan timeSpan,
+        [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        where TException : Exception
+        => ThrowWithin<TException>(timeSpan, because, becauseArgs);
 
     private async Task<ExceptionAssertions<TException>> ThrowWithinCoreAsync<TException>(TimeSpan timeSpan,
         string because, object[] becauseArgs)
@@ -233,7 +318,7 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
             // to match the contents of the subject rather than our own call site.
             //
             //   Func<Task> action = async () => await subject.Should().BeSomething();
-            //   await action.Should().ThrowAsync<Exception>();
+            //   await action.Should().Throw<Exception>();
             //
             // If an assertion failure occurs, we want the message to talk about "subject"
             // not "await action".
@@ -281,7 +366,7 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndConstraint<TAssertions>> NotThrowAsync<TException>([StringSyntax("CompositeFormat")] string because = "",
+    public async Task<AndConstraint<TAssertions>> NotThrow<TException>([StringSyntax("CompositeFormat")] string because = "",
         params object[] becauseArgs)
         where TException : Exception
     {
@@ -304,6 +389,26 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
 
         return new AndConstraint<TAssertions>((TAssertions)this);
     }
+
+    /// <summary>
+    /// Asserts that the current <see cref="Func{Task}"/> does not throw an exception of type <typeparamref name="TException"/>.
+    /// </summary>
+    /// <typeparam name="TException">The type of exception expected to not be thrown.</typeparam>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="NotThrow{TException}"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndConstraint<TAssertions>> NotThrowAsync<TException>([StringSyntax("CompositeFormat")] string because = "",
+        params object[] becauseArgs)
+        where TException : Exception
+        => NotThrow<TException>(because, becauseArgs);
 
     /// <summary>
     ///     Invokes the subject and measures the sync execution time.
@@ -359,7 +464,7 @@ public class AsyncFunctionAssertions<TTask, TAssertions> : DelegateAssertionsBas
             // to match the contents of the subject rather than our own call site.
             //
             //   Func<Task> action = async () => await subject.Should().BeSomething();
-            //   await action.Should().ThrowAsync<Exception>();
+            //   await action.Should().Throw<Exception>();
             //
             // If an assertion failure occurs, we want the message to talk about "subject"
             // not "await action".

@@ -38,11 +38,11 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> testAction = async () =>
         {
             using var _ = new AssertionScope();
-            await action.Should().ThrowAsync<ArgumentException>("we want to test the {0} message", "failure");
+            await action.Should().Throw<ArgumentException>("we want to test the {0} message", "failure");
         };
 
         // Assert
-        await testAction.Should().ThrowAsync<XunitException>()
+        await testAction.Should().Throw<XunitException>()
             .WithMessage("*because*failure message, but found <null>*")
             .Where(e => !e.Message.Contains("NullReferenceException"));
     }
@@ -57,11 +57,11 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> testAction = async () =>
         {
             using var _ = new AssertionScope();
-            await action.Should().NotThrowAsync<ArgumentException>("we want to test the {0} message", "failure");
+            await action.Should().NotThrow<ArgumentException>("we want to test the {0} message", "failure");
         };
 
         // Assert
-        await testAction.Should().ThrowAsync<XunitException>()
+        await testAction.Should().Throw<XunitException>()
             .WithMessage("*because*failure message, but found <null>*")
             .Where(e => !e.Message.Contains("NullReferenceException"));
     }
@@ -76,11 +76,11 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> testAction = async () =>
         {
             using var _ = new AssertionScope();
-            await action.Should().NotThrowAsync("we want to test the {0} message", "failure");
+            await action.Should().NotThrow("we want to test the {0} message", "failure");
         };
 
         // Assert
-        await testAction.Should().ThrowAsync<XunitException>()
+        await testAction.Should().Throw<XunitException>()
             .WithMessage("*because*failure message, but found <null>*")
             .Where(e => !e.Message.Contains("NullReferenceException"));
     }
@@ -92,10 +92,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> act = () => throw new AggregateException();
 
         // Act
-        Func<Task> act2 = () => act.Should().NotThrowAsync();
+        Func<Task> act2 = () => act.Should().NotThrow();
 
         // Assert
-        await act2.Should().ThrowAsync<XunitException>();
+        await act2.Should().Throw<XunitException>();
     }
 
     [Collection("UIFacts")]
@@ -108,10 +108,10 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> act = () => throw new AggregateException();
 
             // Act
-            Func<Task> act2 = () => act.Should().NotThrowAsync();
+            Func<Task> act2 = () => act.Should().NotThrow();
 
             // Assert
-            await act2.Should().ThrowAsync<XunitException>();
+            await act2.Should().Throw<XunitException>();
         }
     }
 
@@ -122,7 +122,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> act = () => throw new AggregateException(new ArgumentException("That was wrong."));
 
         // Act & Assert
-        await act.Should().ThrowAsync<ArgumentException>().WithMessage("That was wrong.");
+        await act.Should().Throw<ArgumentException>().WithMessage("That was wrong.");
     }
 
     public partial class UIFacts
@@ -134,7 +134,7 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> act = () => throw new AggregateException(new ArgumentException("That was wrong."));
 
             // Act & Assert
-            await act.Should().ThrowAsync<ArgumentException>().WithMessage("That was wrong.");
+            await act.Should().Throw<ArgumentException>().WithMessage("That was wrong.");
         }
     }
 
@@ -145,7 +145,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> act = () => throw new AggregateException("That was wrong as well.");
 
         // Act & Assert
-        await act.Should().ThrowAsync<AggregateException>().WithMessage("That was wrong as well.");
+        await act.Should().Throw<AggregateException>().WithMessage("That was wrong as well.");
     }
 
     [Fact]
@@ -155,7 +155,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> act = () => throw new AggregateException(new ArgumentException("That was wrong."));
 
         // Act & Assert
-        await act.Should().ThrowAsync<ArgumentException>()
+        await act.Should().Throw<ArgumentException>()
             .Where(i => i.Message == "That was wrong.");
     }
 
@@ -166,7 +166,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> act = () => throw new AggregateException("That was wrong as well.");
 
         // Act & Assert
-        await act.Should().ThrowAsync<AggregateException>()
+        await act.Should().Throw<AggregateException>()
             .Where(i => i.Message == "That was wrong as well.");
     }
 
@@ -177,7 +177,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         where T : Exception
     {
         // Act/Assert
-        await action.Should().ThrowAsync<T>();
+        await action.Should().Throw<T>();
     }
 
     [UITheory]
@@ -186,7 +186,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         where T : Exception
     {
         // Act/Assert
-        await action.Should().ThrowAsync<T>();
+        await action.Should().Throw<T>();
     }
 
     [Theory]
@@ -195,10 +195,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         where T : Exception
     {
         // Act
-        Func<Task> act2 = () => action.Should().NotThrowAsync<T>();
+        Func<Task> act2 = () => action.Should().NotThrow<T>();
 
         // Assert
-        await act2.Should().ThrowAsync<XunitException>();
+        await act2.Should().Throw<XunitException>();
     }
 
     [UITheory]
@@ -207,10 +207,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         where T : Exception
     {
         // Act
-        Func<Task> act2 = () => action.Should().NotThrowAsync<T>();
+        Func<Task> act2 = () => action.Should().NotThrow<T>();
 
         // Assert
-        await act2.Should().ThrowAsync<XunitException>();
+        await act2.Should().Throw<XunitException>();
     }
 #pragma warning restore xUnit1026 // Theory methods should use all of their parameters
 
@@ -281,10 +281,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsync<ArgumentNullException>())
-            .Should().ThrowExactlyAsync<ArgumentException>("we want to test the {0} message", "failure");
+            .Should().ThrowExactly<ArgumentException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected type to be System.ArgumentException because*failure message, but found System.ArgumentNullException.");
     }
@@ -298,10 +298,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsyncValueTask<ArgumentNullException>())
-            .Should().ThrowExactlyAsync<ArgumentException>("we want to test the {0} message", "failure");
+            .Should().ThrowExactly<ArgumentException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected type to be System.ArgumentException because*failure message, but found System.ArgumentNullException.");
     }
@@ -315,10 +315,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAggregateExceptionAsync<ArgumentException>())
-            .Should().ThrowExactlyAsync<ArgumentException>("we want to test the {0} message", "failure");
+            .Should().ThrowExactly<ArgumentException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected type to be System.ArgumentException because*failure message, but found System.AggregateException.");
     }
@@ -332,10 +332,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAggregateExceptionAsyncValueTask<ArgumentException>())
-            .Should().ThrowExactlyAsync<ArgumentException>("we want to test the {0} message", "failure");
+            .Should().ThrowExactly<ArgumentException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected type to be System.ArgumentException because*failure message, but found System.AggregateException.");
     }
@@ -349,7 +349,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act / Assert
         await asyncObject
             .Awaiting(x => x.ThrowAsync<ArgumentNullException>())
-            .Should().ThrowExactlyAsync<ArgumentNullException>();
+            .Should().ThrowExactly<ArgumentNullException>();
     }
 
     [Fact]
@@ -361,7 +361,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act / Assert
         await asyncObject
             .Awaiting(x => x.ThrowAsyncValueTask<ArgumentNullException>())
-            .Should().ThrowExactlyAsync<ArgumentNullException>();
+            .Should().ThrowExactly<ArgumentNullException>();
     }
 
     [Fact]
@@ -373,10 +373,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsync<ArgumentException>())
-            .Should().ThrowAsync<ArgumentException>();
+            .Should().Throw<ArgumentException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -388,10 +388,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsyncValueTask<ArgumentException>())
-            .Should().ThrowAsync<ArgumentException>();
+            .Should().Throw<ArgumentException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -401,10 +401,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> subject = null;
 
         // Act
-        Func<Task> action = () => subject.Should().NotThrowAsync();
+        Func<Task> action = () => subject.Should().NotThrow();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("*found <null>*");
     }
 
@@ -418,7 +418,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> action = () => asyncObject.ThrowAsync<ArgumentException>();
 
         // Assert
-        await action.Should().ThrowAsync<ArgumentException>();
+        await action.Should().Throw<ArgumentException>();
     }
 
     [Fact]
@@ -430,10 +430,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.SucceedAsync())
-            .Should().ThrowAsync<InvalidOperationException>("we want to test the {0} message", "failure");
+            .Should().Throw<InvalidOperationException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected a <System.InvalidOperationException> to be thrown because*failure message, but no exception was thrown.");
     }
@@ -447,10 +447,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.SucceedAsyncValueTask())
-            .Should().ThrowAsync<InvalidOperationException>("we want to test the {0} message", "failure");
+            .Should().Throw<InvalidOperationException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected a <System.InvalidOperationException> to be thrown because*failure message, but no exception was thrown.");
     }
@@ -464,10 +464,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsync<ArgumentException>())
-            .Should().ThrowAsync<InvalidOperationException>("we want to test the {0} message", "failure");
+            .Should().Throw<InvalidOperationException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected a <System.InvalidOperationException> to be thrown because*failure message, but found <System.ArgumentException>*");
     }
@@ -481,10 +481,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsyncValueTask<ArgumentException>())
-            .Should().ThrowAsync<InvalidOperationException>("we want to test the {0} message", "failure");
+            .Should().Throw<InvalidOperationException>("we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage(
                 "Expected a <System.InvalidOperationException> to be thrown because*failure message, but found <System.ArgumentException>*");
     }
@@ -498,10 +498,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.SucceedAsync())
-            .Should().NotThrowAsync();
+            .Should().NotThrow();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -513,10 +513,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.SucceedAsyncValueTask())
-            .Should().NotThrowAsync();
+            .Should().NotThrow();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -529,7 +529,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> action = () => asyncObject.SucceedAsync();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     public partial class UIFacts
@@ -544,7 +544,7 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> action = () => asyncObject.SucceedAsync();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
     }
 
@@ -559,7 +559,7 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // TODO The because arguments are not relevant here!?
         // Assert
-        await action.Should().ThrowAsync<ArgumentException>("because {0} should do that", "IFoo.Do");
+        await action.Should().Throw<ArgumentException>("because {0} should do that", "IFoo.Do");
     }
 
     [Fact]
@@ -570,7 +570,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task<int>> f = () => asyncObject.ThrowTaskIntAsync<ArgumentNullException>(true);
 
         // Act / Assert
-        await f.Should().ThrowAsync<ArgumentNullException>();
+        await f.Should().Throw<ArgumentNullException>();
     }
 
     [Fact]
@@ -581,7 +581,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task<int>> f = () => asyncObject.ThrowTaskIntAsync<InvalidOperationException>(true);
 
         // Act / Assert
-        await f.Should().NotThrowAsync<ArgumentNullException>();
+        await f.Should().NotThrow<ArgumentNullException>();
     }
 
     [Fact]
@@ -594,11 +594,11 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> testAction = async () =>
         {
             using var _ = new AssertionScope();
-            await action.Should().ThrowExactlyAsync<ArgumentException>("we want to test the {0} message", "failure");
+            await action.Should().ThrowExactly<ArgumentException>("we want to test the {0} message", "failure");
         };
 
         // Assert
-        await testAction.Should().ThrowAsync<XunitException>()
+        await testAction.Should().Throw<XunitException>()
             .WithMessage("*because*failure message, but found <null>*")
             .Where(e => !e.Message.Contains("NullReferenceException"));
     }
@@ -611,10 +611,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => asyncObject.ThrowAsync<ArgumentNullException>();
-        Func<Task> testAction = () => action.Should().ThrowExactlyAsync<ArgumentException>("ABCDE");
+        Func<Task> testAction = () => action.Should().ThrowExactly<ArgumentException>("ABCDE");
 
         // Assert
-        await testAction.Should().ThrowAsync<XunitException>()
+        await testAction.Should().Throw<XunitException>()
             .WithMessage("*ArgumentException*ABCDE*ArgumentNullException*");
     }
 
@@ -626,10 +626,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => asyncObject.ThrowAggregateExceptionAsync<ArgumentException>();
-        Func<Task> testAction = () => action.Should().ThrowExactlyAsync<ArgumentException>("ABCDE");
+        Func<Task> testAction = () => action.Should().ThrowExactly<ArgumentException>("ABCDE");
 
         // Assert
-        await testAction.Should().ThrowAsync<XunitException>()
+        await testAction.Should().Throw<XunitException>()
             .WithMessage("*ArgumentException*ABCDE*AggregateException*");
     }
 
@@ -644,7 +644,7 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // TODO The because arguments are not relevant here!?
         // Assert
-        await action.Should().ThrowExactlyAsync<ArgumentException>("because {0} should do that", "IFoo.Do");
+        await action.Should().ThrowExactly<ArgumentException>("because {0} should do that", "IFoo.Do");
     }
 
     public partial class UIFacts
@@ -660,7 +660,7 @@ public class AsyncFunctionExceptionAssertionSpecs
 
             // TODO The because arguments are not relevant here!?
             // Assert
-            await action.Should().ThrowExactlyAsync<ArgumentException>("because {0} should do that", "IFoo.Do");
+            await action.Should().ThrowExactly<ArgumentException>("because {0} should do that", "IFoo.Do");
         }
     }
 
@@ -673,10 +673,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsync<ArgumentException>())
-            .Should().NotThrowAsync();
+            .Should().NotThrow();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("Did not expect any exception, but found System.ArgumentException*");
     }
 
@@ -689,10 +689,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsyncValueTask<ArgumentException>())
-            .Should().NotThrowAsync();
+            .Should().NotThrow();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("Did not expect any exception, but found System.ArgumentException*");
     }
 
@@ -705,10 +705,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsync<ArgumentException>())
-            .Should().NotThrowAsync<InvalidOperationException>();
+            .Should().NotThrow<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -721,10 +721,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsyncValueTask<ArgumentException>())
-            .Should().NotThrowAsync<InvalidOperationException>();
+            .Should().NotThrow<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -737,7 +737,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> action = () => asyncObject.ThrowAsync<ArgumentException>();
 
         // Assert
-        await action.Should().NotThrowAsync<InvalidOperationException>();
+        await action.Should().NotThrow<InvalidOperationException>();
     }
 
     [Fact]
@@ -749,10 +749,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(_ => asyncObject.SucceedAsync())
-            .Should().NotThrowAsync<InvalidOperationException>();
+            .Should().NotThrow<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -765,10 +765,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(_ => asyncObject.SucceedAsyncValueTask())
-            .Should().NotThrowAsync<InvalidOperationException>();
+            .Should().NotThrow<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -780,10 +780,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsync<ArgumentException>())
-            .Should().NotThrowAsync<ArgumentException>();
+            .Should().NotThrow<ArgumentException>();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("Did not expect System.ArgumentException, but found*");
     }
 
@@ -796,10 +796,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowAsyncValueTask<ArgumentException>())
-            .Should().NotThrowAsync<ArgumentException>();
+            .Should().NotThrow<ArgumentException>();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("Did not expect System.ArgumentException, but found*");
     }
 
@@ -812,10 +812,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(_ => asyncObject.ReturnTaskInt())
-            .Should().NotThrowAsync<InvalidOperationException>();
+            .Should().NotThrow<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -827,10 +827,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(_ => asyncObject.ReturnValueTaskInt())
-            .Should().NotThrowAsync<InvalidOperationException>();
+            .Should().NotThrow<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -842,10 +842,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowTaskIntAsync<ArgumentException>(true))
-            .Should().NotThrowAsync<ArgumentException>();
+            .Should().NotThrow<ArgumentException>();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("Did not expect System.ArgumentException, but found System.ArgumentException*");
     }
 
@@ -858,10 +858,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         // Act
         Func<Task> action = () => asyncObject
             .Awaiting(x => x.ThrowValueTaskIntAsync<ArgumentException>(true))
-            .Should().NotThrowAsync<ArgumentException>();
+            .Should().NotThrow<ArgumentException>();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("Did not expect System.ArgumentException, but found System.ArgumentException*");
     }
 
@@ -873,11 +873,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerException<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -888,11 +888,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerException(typeof(InvalidOperationException));
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -903,11 +903,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerExceptionExactly<ArgumentException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -918,11 +918,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerExceptionExactly(typeof(ArgumentException));
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -933,10 +933,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<InvalidOperationException>();
+            .Should().Throw<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -947,10 +947,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<InvalidOperationException>();
+            .Should().Throw<InvalidOperationException>();
 
         // Assert
-        await action.Should().NotThrowAsync();
+        await action.Should().NotThrow();
     }
 
     [Fact]
@@ -961,11 +961,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerException<InvalidOperationException>();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>().WithMessage("*InvalidOperation*Argument*");
+        await action.Should().Throw<XunitException>().WithMessage("*InvalidOperation*Argument*");
     }
 
     [Fact]
@@ -976,11 +976,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerException(typeof(InvalidOperationException));
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>().WithMessage("*InvalidOperation*Argument*");
+        await action.Should().Throw<XunitException>().WithMessage("*InvalidOperation*Argument*");
     }
 
     [Fact]
@@ -991,11 +991,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerExceptionExactly<ArgumentException>();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>().WithMessage("*ArgumentException*ArgumentNullException*");
+        await action.Should().Throw<XunitException>().WithMessage("*ArgumentException*ArgumentNullException*");
     }
 
     [Fact]
@@ -1007,11 +1007,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<AggregateException>()
+            .Should().Throw<AggregateException>()
             .WithInnerExceptionExactly(typeof(ArgumentException));
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>().WithMessage("*ArgumentException*ArgumentNullException*");
+        await action.Should().Throw<XunitException>().WithMessage("*ArgumentException*ArgumentNullException*");
     }
 
     [Fact]
@@ -1022,10 +1022,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => task
-            .Should().ThrowAsync<InvalidOperationException>();
+            .Should().Throw<InvalidOperationException>();
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>().WithMessage("*InvalidOperation*Argument*");
+        await action.Should().Throw<XunitException>().WithMessage("*InvalidOperation*Argument*");
     }
 
 #pragma warning disable MA0147
@@ -1094,11 +1094,11 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> act = () =>
-            task.Should().ThrowAsync<ArgumentException>()
+            task.Should().Throw<ArgumentException>()
                 .WithParameterName("someParameter");
 
         // Assert
-        await act.Should().NotThrowAsync();
+        await act.Should().NotThrow();
     }
 
     [Fact]
@@ -1109,15 +1109,15 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> act = () =>
-            task.Should().ThrowAsync<ArgumentException>()
+            task.Should().Throw<ArgumentException>()
                 .WithParameterName("someParameter", "we want to test the {0} message", "failure");
 
         // Assert
-        await act.Should().ThrowAsync<XunitException>()
+        await act.Should().Throw<XunitException>()
             .WithMessage("*with parameter name \"someParameter\" because*failure message*\"someOtherParameter\"*");
     }
 
-    #region NotThrowAfterAsync
+    #region NotThrowAfter
 
     [Fact]
     public async Task When_wait_time_is_zero_for_async_func_executed_with_wait_it_should_not_throw()
@@ -1131,10 +1131,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> someFunc = () => asyncObject.SucceedAsync();
 
         // Act
-        Func<Task> act = () => someFunc.Should(clock).NotThrowAfterAsync(waitTime, pollInterval);
+        Func<Task> act = () => someFunc.Should(clock).NotThrowAfter(waitTime, pollInterval);
 
         // Assert
-        await act.Should().NotThrowAsync();
+        await act.Should().NotThrow();
     }
 
     [Fact]
@@ -1149,10 +1149,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> someFunc = () => asyncObject.SucceedAsync();
 
         // Act
-        Func<Task> act = () => someFunc.Should(clock).NotThrowAfterAsync(waitTime, pollInterval);
+        Func<Task> act = () => someFunc.Should(clock).NotThrowAfter(waitTime, pollInterval);
 
         // Assert
-        await act.Should().NotThrowAsync();
+        await act.Should().NotThrow();
     }
 
     [Fact]
@@ -1167,11 +1167,11 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> testAction = async () =>
         {
             using var _ = new AssertionScope();
-            await action.Should().NotThrowAfterAsync(waitTime, pollInterval, "we want to test the {0} message", "failure");
+            await action.Should().NotThrowAfter(waitTime, pollInterval, "we want to test the {0} message", "failure");
         };
 
         // Assert
-        await testAction.Should().ThrowAsync<XunitException>()
+        await testAction.Should().Throw<XunitException>()
             .WithMessage("*because*failure message, but found <null>*")
             .Where(e => !e.Message.Contains("NullReferenceException"));
     }
@@ -1187,10 +1187,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> someFunc = () => asyncObject.SucceedAsync();
 
         // Act
-        Func<Task> act = () => someFunc.Should().NotThrowAfterAsync(waitTime, pollInterval);
+        Func<Task> act = () => someFunc.Should().NotThrowAfter(waitTime, pollInterval);
 
         // Assert
-        await act.Should().ThrowAsync<ArgumentOutOfRangeException>()
+        await act.Should().Throw<ArgumentOutOfRangeException>()
             .WithParameterName("waitTime")
             .WithMessage("*must be non-negative*");
     }
@@ -1206,10 +1206,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         Func<Task> someFunc = () => asyncObject.SucceedAsync();
 
         // Act
-        Func<Task> act = () => someFunc.Should().NotThrowAfterAsync(waitTime, pollInterval);
+        Func<Task> act = () => someFunc.Should().NotThrowAfter(waitTime, pollInterval);
 
         // Assert
-        await act.Should().ThrowAsync<ArgumentOutOfRangeException>()
+        await act.Should().Throw<ArgumentOutOfRangeException>()
             .WithParameterName("pollInterval")
             .WithMessage("*must be non-negative*");
     }
@@ -1225,10 +1225,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => func.Should()
-            .NotThrowAfterAsync(waitTime, pollInterval, "we want to test the {0} message", "failure");
+            .NotThrowAfter(waitTime, pollInterval, "we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("*because*failure message, but found <null>*");
     }
 
@@ -1255,10 +1255,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
         // Act
         Func<Task> action = () => throwLongerThanWaitTime.Should(clock)
-            .NotThrowAfterAsync(waitTime, pollInterval, "we want to test the {0} message", "failure");
+            .NotThrowAfter(waitTime, pollInterval, "we want to test the {0} message", "failure");
 
         // Assert
-        await action.Should().ThrowAsync<XunitException>()
+        await action.Should().Throw<XunitException>()
             .WithMessage("Did not expect any exceptions after 2s because*failure message*");
     }
 
@@ -1288,10 +1288,10 @@ public class AsyncFunctionExceptionAssertionSpecs
 
             // Act
             Func<Task> action = () => throwLongerThanWaitTime.Should(clock)
-                .NotThrowAfterAsync(waitTime, pollInterval, "we want to test the {0} message", "failure");
+                .NotThrowAfter(waitTime, pollInterval, "we want to test the {0} message", "failure");
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Did not expect any exceptions after 2s because*failure message*");
         }
     }
@@ -1318,10 +1318,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         };
 
         // Act
-        Func<Task> act = () => throwShorterThanWaitTime.Should(clock).NotThrowAfterAsync(waitTime, pollInterval);
+        Func<Task> act = () => throwShorterThanWaitTime.Should(clock).NotThrowAfter(waitTime, pollInterval);
 
         // Assert
-        await act.Should().NotThrowAsync();
+        await act.Should().NotThrow();
     }
 
     public partial class UIFacts
@@ -1349,10 +1349,10 @@ public class AsyncFunctionExceptionAssertionSpecs
             };
 
             // Act
-            Func<Task> act = () => throwShorterThanWaitTime.Should(clock).NotThrowAfterAsync(waitTime, pollInterval);
+            Func<Task> act = () => throwShorterThanWaitTime.Should(clock).NotThrowAfter(waitTime, pollInterval);
 
             // Assert
-            await act.Should().NotThrowAsync();
+            await act.Should().NotThrow();
         }
     }
 
@@ -1365,7 +1365,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new InvalidOperationException()));
 
-            await subject.Should().ThrowAsync<AggregateException>()
+            await subject.Should().Throw<AggregateException>()
                 .WithInnerException<InvalidOperationException>();
         }
 
@@ -1374,7 +1374,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new InvalidOperationException()));
 
-            await subject.Should().ThrowExactlyAsync<AggregateException>()
+            await subject.Should().ThrowExactly<AggregateException>()
                 .WithInnerException<InvalidOperationException>();
         }
 
@@ -1383,7 +1383,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new InvalidOperationException("outer", new ArgumentException("inner")));
 
-            await subject.Should().ThrowWithinAsync<InvalidOperationException>(1.Seconds())
+            await subject.Should().ThrowWithin<InvalidOperationException>(1.Seconds())
                 .WithInnerException<ArgumentException>();
         }
 
@@ -1392,7 +1392,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentNullException()));
 
-            await subject.Should().ThrowAsync<AggregateException>()
+            await subject.Should().Throw<AggregateException>()
                 .WithInnerException<ArgumentException>();
         }
 
@@ -1401,10 +1401,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentException()));
 
-            Func<Task> act = () => subject.Should().ThrowAsync<AggregateException>()
+            Func<Task> act = () => subject.Should().Throw<AggregateException>()
                 .WithInnerException<InvalidOperationException>();
 
-            await act.Should().ThrowAsync<XunitException>()
+            await act.Should().Throw<XunitException>()
                 .WithMessage("*InvalidOperation*Argument*");
         }
 
@@ -1413,10 +1413,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentException()));
 
-            Func<Task> act = () => subject.Should().ThrowAsync<AggregateException>()
+            Func<Task> act = () => subject.Should().Throw<AggregateException>()
                 .WithInnerException<InvalidOperationException>("we want to test the {0} message", "failure");
 
-            await act.Should().ThrowAsync<XunitException>()
+            await act.Should().Throw<XunitException>()
                 .WithMessage("*InvalidOperation*because we want to test the failure message*Argument*");
         }
 
@@ -1425,7 +1425,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentNullException("someParameter")));
 
-            await subject.Should().ThrowAsync<AggregateException>()
+            await subject.Should().Throw<AggregateException>()
                 .WithInnerException<ArgumentNullException>()
                 .WithParameterName("someParameter");
         }
@@ -1436,7 +1436,7 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentNullException("someParameter")));
 
             ExceptionAssertions<ArgumentNullException> assertions =
-                await subject.Should().ThrowAsync<AggregateException>()
+                await subject.Should().Throw<AggregateException>()
                     .WithInnerException<ArgumentNullException>();
 
             assertions.Which.ParamName.Should().Be("someParameter");
@@ -1448,7 +1448,7 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> subject = () => Throw.Async(
                 new AggregateException(new InvalidOperationException("outer", new ArgumentException("inner"))));
 
-            await subject.Should().ThrowAsync<AggregateException>()
+            await subject.Should().Throw<AggregateException>()
                 .WithInnerException<InvalidOperationException>()
                 .WithInnerException<ArgumentException>()
                 .WithMessage("inner");
@@ -1462,7 +1462,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentException()));
 
-            await subject.Should().ThrowAsync<AggregateException>()
+            await subject.Should().Throw<AggregateException>()
                 .WithInnerExceptionExactly<ArgumentException>();
         }
 
@@ -1471,10 +1471,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentNullException()));
 
-            Func<Task> act = () => subject.Should().ThrowAsync<AggregateException>()
+            Func<Task> act = () => subject.Should().Throw<AggregateException>()
                 .WithInnerExceptionExactly<ArgumentException>();
 
-            await act.Should().ThrowAsync<XunitException>()
+            await act.Should().Throw<XunitException>()
                 .WithMessage("*ArgumentException*ArgumentNullException*");
         }
 
@@ -1483,10 +1483,10 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentNullException()));
 
-            Func<Task> act = () => subject.Should().ThrowAsync<AggregateException>()
+            Func<Task> act = () => subject.Should().Throw<AggregateException>()
                 .WithInnerExceptionExactly<ArgumentException>("we want to test the {0} message", "failure");
 
-            await act.Should().ThrowAsync<XunitException>()
+            await act.Should().Throw<XunitException>()
                 .WithMessage("*ArgumentException*because we want to test the failure message*ArgumentNullException*");
         }
 
@@ -1495,7 +1495,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentNullException("someParameter")));
 
-            await subject.Should().ThrowAsync<AggregateException>()
+            await subject.Should().Throw<AggregateException>()
                 .WithInnerExceptionExactly<ArgumentNullException>()
                 .WithParameterName("someParameter");
         }
@@ -1508,7 +1508,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new InvalidOperationException()));
 
-            Task<ExceptionAssertions<AggregateException>> assertions = subject.Should().ThrowAsync<AggregateException>();
+            Task<ExceptionAssertions<AggregateException>> assertions = subject.Should().Throw<AggregateException>();
 
             (await assertions).Which.InnerException.Should().BeOfType<InvalidOperationException>();
         }
@@ -1519,7 +1519,7 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> subject = () => Throw.Async(new AggregateException(new InvalidOperationException()));
 
             Task<ExceptionAssertions<InvalidOperationException>> assertions = subject.Should()
-                .ThrowAsync<AggregateException>()
+                .Throw<AggregateException>()
                 .WithInnerException<InvalidOperationException>()
                 .AsTask();
 
@@ -1532,7 +1532,7 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> subject = () => Throw.Async(new AggregateException(new InvalidOperationException()));
 
             ExceptionAssertions<InvalidOperationException> assertions = await subject.Should()
-                .ThrowAsync<AggregateException>()
+                .Throw<AggregateException>()
                 .WithInnerException<InvalidOperationException>()
                 .ConfigureAwait(false);
 
@@ -1545,8 +1545,8 @@ public class AsyncFunctionExceptionAssertionSpecs
             Func<Task> subject = () => Throw.Async(new InvalidOperationException());
 
             await Task.WhenAll(
-                subject.Should().ThrowAsync<InvalidOperationException>(),
-                subject.Should().ThrowAsync<Exception>());
+                subject.Should().Throw<InvalidOperationException>(),
+                subject.Should().Throw<Exception>());
         }
 
         [Fact]
@@ -1586,7 +1586,7 @@ public class AsyncFunctionExceptionAssertionSpecs
         {
             Func<Task> subject = () => Throw.Async(new AggregateException(new ArgumentNullException("someParameter")));
 
-            return await subject.Should().ThrowAsync<AggregateException>();
+            return await subject.Should().Throw<AggregateException>();
         }
     }
 }

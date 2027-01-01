@@ -71,12 +71,12 @@ namespace AwesomeAssertions.Specs.Execution
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => bob.Should(timer).NotCompleteWithinAsync(1.Seconds(), "we want to test the {0} message", "failure");
+            Func<Task> action = () => bob.Should(timer).NotCompleteWithin(1.Seconds(), "we want to test the {0} message", "failure");
             bob.SetResult(true);
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Did not expect bob to complete within 1s because we want to test the failure message.");
         }
 
@@ -474,7 +474,7 @@ namespace AwesomeAssertions.Specs.Execution
                 Func<Task> task = async () => await Task.Yield();
 
                 // Act
-                await task.Should().NotThrowAsync();
+                await task.Should().NotThrow();
                 Action act = () => someText.Should().Be("Hi");
 
                 // Assert
