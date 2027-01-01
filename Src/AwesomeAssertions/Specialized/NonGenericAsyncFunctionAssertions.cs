@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -43,7 +44,7 @@ public class NonGenericAsyncFunctionAssertions : AsyncFunctionAssertions<Task, N
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndConstraint<NonGenericAsyncFunctionAssertions>> CompleteWithinAsync(
+    public async Task<AndConstraint<NonGenericAsyncFunctionAssertions>> CompleteWithin(
         TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
     {
         assertionChain
@@ -73,6 +74,25 @@ public class NonGenericAsyncFunctionAssertions : AsyncFunctionAssertions<Task, N
 
         return new AndConstraint<NonGenericAsyncFunctionAssertions>(this);
     }
+
+    /// <summary>
+    /// Asserts that the current <see cref="Task"/> will complete within the specified time.
+    /// </summary>
+    /// <param name="timeSpan">The allowed time span for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="CompleteWithin"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndConstraint<NonGenericAsyncFunctionAssertions>> CompleteWithinAsync(
+        TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        => CompleteWithin(timeSpan, because, becauseArgs);
 
     /// <summary>
     /// Asserts that the current <see cref="Func{Task}"/> does not throw any exception.

@@ -19,7 +19,7 @@ namespace AwesomeAssertions.Specs.Specialized;
 
 public static class TaskOfTAssertionSpecs
 {
-    public class CompleteWithinAsync
+    public class CompleteWithin
     {
         [Fact]
         public async Task When_subject_is_null_it_should_fail()
@@ -30,7 +30,7 @@ public static class TaskOfTAssertionSpecs
 
             // Act
             Func<Task> testAction = () =>
-                action.Should().CompleteWithinAsync(timeSpan, "we want to test the {0} message", "failure");
+                action.Should().CompleteWithin(timeSpan, "we want to test the {0} message", "failure");
 
             // Assert
             await testAction.Should().ThrowAsync<XunitException>()
@@ -49,7 +49,7 @@ public static class TaskOfTAssertionSpecs
             {
                 using var _ = new AssertionScope();
 
-                await action.Should().CompleteWithinAsync(timeSpan, "we want to test the {0} message", "failure");
+                await action.Should().CompleteWithin(timeSpan, "we want to test the {0} message", "failure");
             };
 
             // Assert
@@ -69,7 +69,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                (await func.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                (await func.Should(timer).CompleteWithin(100.Milliseconds()))
                     .Which.Should().Be(42);
             };
 
@@ -92,7 +92,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                (await func.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                (await func.Should(timer).CompleteWithin(100.Milliseconds()))
                     .Which.Should().Be(42);
             };
 
@@ -115,7 +115,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> funcSubject = () => taskFactory.Task;
 
-                (await funcSubject.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                (await funcSubject.Should(timer).CompleteWithin(100.Milliseconds()))
                     .Which.Should().Be(42);
             };
 
@@ -140,7 +140,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> funcSubject = () => taskFactory.Task;
 
-                await funcSubject.Should(timer).CompleteWithinAsync(100.Milliseconds()).WithResult(42);
+                await funcSubject.Should(timer).CompleteWithin(100.Milliseconds()).WithResult(42);
             };
 
             taskFactory.SetResult(99);
@@ -162,7 +162,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                return func.Should(timer).CompleteWithinAsync(100.Milliseconds());
+                return func.Should(timer).CompleteWithin(100.Milliseconds());
             };
 
             timer.Complete();
@@ -184,7 +184,7 @@ public static class TaskOfTAssertionSpecs
                 Func<Task<int>> func = () => taskFactory.Task;
 
                 using var _ = new AssertionScope();
-                await func.Should(timer).CompleteWithinAsync(100.Milliseconds());
+                await func.Should(timer).CompleteWithin(100.Milliseconds());
             };
 
             timer.Complete();
@@ -205,7 +205,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
                 using var _ = new AssertionScope();
-                await func.Should(timer).CompleteWithinAsync(100.Milliseconds()).WithResult(2);
+                await func.Should(timer).CompleteWithin(100.Milliseconds()).WithResult(2);
             };
 
             timer.Complete();
@@ -214,7 +214,7 @@ public static class TaskOfTAssertionSpecs
             var assertionTask = action.Should().ThrowAsync<XunitException>()
                 .WithMessage("Expected*to complete within 100ms.");
 
-            await Awaiting(() => assertionTask).Should().CompleteWithinAsync(200.Seconds());
+            await Awaiting(() => assertionTask).Should().CompleteWithin(200.Seconds());
         }
 
         [Fact]
@@ -233,7 +233,7 @@ public static class TaskOfTAssertionSpecs
                     return taskFactory.Task;
                 };
 
-                return func.Should(timer).CompleteWithinAsync(100.Milliseconds());
+                return func.Should(timer).CompleteWithin(100.Milliseconds());
             };
 
             taskFactory.SetResult(99);
@@ -254,7 +254,7 @@ public static class TaskOfTAssertionSpecs
             Func<Task> action = () => taskFactory
                 .Awaiting(t => t.Task)
                 .Should(timer)
-                .CompleteWithinAsync(100.Milliseconds())
+                .CompleteWithin(100.Milliseconds())
                 .WithResult(0);
 
             taskFactory.SetCanceled();
@@ -275,7 +275,7 @@ public static class TaskOfTAssertionSpecs
             Func<Task> action = () => taskFactory
                 .Awaiting(t => t.Task)
                 .Should(timer)
-                .CompleteWithinAsync(100.Milliseconds())
+                .CompleteWithin(100.Milliseconds())
                 .WithResult(0);
 
             taskFactory.SetException(new OperationCanceledException());
@@ -283,6 +283,29 @@ public static class TaskOfTAssertionSpecs
 
             // Assert
             await action.Should().ThrowAsync<OperationCanceledException>();
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_it_succeeds()
+        {
+            // Arrange
+            var timer = new FakeClock();
+            var taskFactory = new TaskCompletionSource<int>();
+
+            // Act
+            Func<Task> action = async () =>
+            {
+                Func<Task<int>> func = () => taskFactory.Task;
+
+                (await func.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                    .Which.Should().Be(42);
+            };
+
+            taskFactory.SetResult(42);
+            timer.Complete();
+
+            // Assert
+            await action.Should().NotThrowAsync();
         }
     }
 

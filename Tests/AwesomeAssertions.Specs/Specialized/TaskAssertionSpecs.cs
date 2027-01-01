@@ -64,7 +64,7 @@ public static class TaskAssertionSpecs
         }
     }
 
-    public class CompleteWithinAsync
+    public class CompleteWithin
     {
         [Fact]
         public async Task When_subject_is_null_it_should_throw()
@@ -75,7 +75,7 @@ public static class TaskAssertionSpecs
 
             // Act
             Func<Task> testAction = () =>
-                action.Should().CompleteWithinAsync(timeSpan, "we want to test the {0} message", "failure");
+                action.Should().CompleteWithin(timeSpan, "we want to test the {0} message", "failure");
 
             // Assert
             await testAction.Should().ThrowAsync<XunitException>()
@@ -91,7 +91,7 @@ public static class TaskAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithinAsync(100.Milliseconds());
+                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithin(100.Milliseconds());
 
             taskFactory.SetResult(true);
             timer.Complete();
@@ -116,7 +116,7 @@ public static class TaskAssertionSpecs
                     return (Task)t.Task;
                 })
                 .Should(timer)
-                .CompleteWithinAsync(100.Milliseconds());
+                .CompleteWithin(100.Milliseconds());
 
             taskFactory.SetResult(true);
             timer.Complete();
@@ -134,7 +134,7 @@ public static class TaskAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithinAsync(100.Milliseconds());
+                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithin(100.Milliseconds());
 
             timer.Complete();
 
@@ -153,7 +153,7 @@ public static class TaskAssertionSpecs
             Func<Task> action = () => taskFactory
                 .Awaiting(t => (Task)t.Task)
                 .Should(timer)
-                .CompleteWithinAsync(100.Milliseconds());
+                .CompleteWithin(100.Milliseconds());
 
             taskFactory.SetCanceled();
             timer.Complete();
@@ -173,7 +173,7 @@ public static class TaskAssertionSpecs
             Func<Task> action = () => taskFactory
                 .Awaiting(t => (Task)t.Task)
                 .Should(timer)
-                .CompleteWithinAsync(100.Milliseconds());
+                .CompleteWithin(100.Milliseconds());
 
             taskFactory.SetException(new OperationCanceledException());
             timer.Complete();
@@ -652,7 +652,7 @@ public static class TaskAssertionSpecs
     }
 
     [Collection("UIFacts")]
-    public class CompleteWithinAsyncUIFacts
+    public class CompleteWithinUIFacts
     {
         [UIFact]
         public async Task When_task_completes_fast_it_should_succeed()
@@ -663,7 +663,7 @@ public static class TaskAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithinAsync(100.Milliseconds());
+                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithin(100.Milliseconds());
 
             taskFactory.SetResult(true);
             timer.Complete();
@@ -681,7 +681,7 @@ public static class TaskAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithinAsync(100.Milliseconds());
+                taskFactory.Awaiting(t => (Task)t.Task).Should(timer).CompleteWithin(100.Milliseconds());
 
             timer.Complete();
 
@@ -696,7 +696,7 @@ public static class TaskAssertionSpecs
             Func<Task> task = CheckContextAsync;
 
             // Act
-            Func<Task> action = () => this.Awaiting(_ => task()).Should().CompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => this.Awaiting(_ => task()).Should().CompleteWithin(1.Seconds());
 
             // Assert
             await action.Should().NotThrowAsync();

@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using AwesomeAssertions.Common;
@@ -61,7 +62,7 @@ public class TaskCompletionSourceAssertions : TaskCompletionSourceAssertionsBase
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndConstraint<TaskCompletionSourceAssertions>> CompleteWithinAsync(
+    public async Task<AndConstraint<TaskCompletionSourceAssertions>> CompleteWithin(
         TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
     {
         CurrentAssertionChain
@@ -80,6 +81,25 @@ public class TaskCompletionSourceAssertions : TaskCompletionSourceAssertionsBase
 
         return new AndConstraint<TaskCompletionSourceAssertions>(this);
     }
+
+    /// <summary>
+    /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource"/> will complete within the specified time.
+    /// </summary>
+    /// <param name="timeSpan">The allowed time span for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="CompleteWithin"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndConstraint<TaskCompletionSourceAssertions>> CompleteWithinAsync(
+        TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        => CompleteWithin(timeSpan, because, becauseArgs);
 
     /// <summary>
     /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource"/> will not complete within the specified time.
