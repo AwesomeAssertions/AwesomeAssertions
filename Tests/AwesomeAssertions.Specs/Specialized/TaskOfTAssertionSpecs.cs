@@ -19,7 +19,7 @@ namespace AwesomeAssertions.Specs.Specialized;
 
 public static class TaskOfTAssertionSpecs
 {
-    public class CompleteWithinAsync
+    public class CompleteWithin
     {
         [Fact]
         public async Task When_subject_is_null_it_should_fail()
@@ -30,10 +30,10 @@ public static class TaskOfTAssertionSpecs
 
             // Act
             Func<Task> testAction = () =>
-                action.Should().CompleteWithinAsync(timeSpan, "we want to test the {0} message", "failure");
+                action.Should().CompleteWithin(timeSpan, "we want to test the {0} message", "failure");
 
             // Assert
-            await testAction.Should().ThrowAsync<XunitException>()
+            await testAction.Should().Throw<XunitException>()
                 .WithMessage("*because we want to test the failure message*found <null>*");
         }
 
@@ -49,11 +49,11 @@ public static class TaskOfTAssertionSpecs
             {
                 using var _ = new AssertionScope();
 
-                await action.Should().CompleteWithinAsync(timeSpan, "we want to test the {0} message", "failure");
+                await action.Should().CompleteWithin(timeSpan, "we want to test the {0} message", "failure");
             };
 
             // Assert
-            await testAction.Should().ThrowAsync<XunitException>()
+            await testAction.Should().Throw<XunitException>()
                 .WithMessage("*because we want to test the failure message*found <null>*");
         }
 
@@ -69,7 +69,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                (await func.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                (await func.Should(timer).CompleteWithin(100.Milliseconds()))
                     .Which.Should().Be(42);
             };
 
@@ -77,7 +77,7 @@ public static class TaskOfTAssertionSpecs
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -92,7 +92,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                (await func.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                (await func.Should(timer).CompleteWithin(100.Milliseconds()))
                     .Which.Should().Be(42);
             };
 
@@ -100,7 +100,7 @@ public static class TaskOfTAssertionSpecs
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -115,7 +115,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> funcSubject = () => taskFactory.Task;
 
-                (await funcSubject.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                (await funcSubject.Should(timer).CompleteWithin(100.Milliseconds()))
                     .Which.Should().Be(42);
             };
 
@@ -125,7 +125,7 @@ public static class TaskOfTAssertionSpecs
             // Assert
             // TODO message currently shows "Expected (await funcSubject to be...", but should be "Expected funcSubject to be...",
             // maybe with or without await.
-            await action.Should().ThrowAsync<XunitException>().WithMessage("*to be 42, but found 99 (difference of 57).");
+            await action.Should().Throw<XunitException>().WithMessage("*to be 42, but found 99 (difference of 57).");
         }
 
         [Fact]
@@ -140,14 +140,14 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> funcSubject = () => taskFactory.Task;
 
-                await funcSubject.Should(timer).CompleteWithinAsync(100.Milliseconds()).WithResult(42);
+                await funcSubject.Should(timer).CompleteWithin(100.Milliseconds()).WithResult(42);
             };
 
             taskFactory.SetResult(99);
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>().WithMessage("Expected funcSubject.Result to be 42, but found 99.");
+            await action.Should().Throw<XunitException>().WithMessage("Expected funcSubject.Result to be 42, but found 99.");
         }
 
         [Fact]
@@ -162,13 +162,13 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                return func.Should(timer).CompleteWithinAsync(100.Milliseconds());
+                return func.Should(timer).CompleteWithin(100.Milliseconds());
             };
 
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
 
         [Fact]
@@ -184,13 +184,13 @@ public static class TaskOfTAssertionSpecs
                 Func<Task<int>> func = () => taskFactory.Task;
 
                 using var _ = new AssertionScope();
-                await func.Should(timer).CompleteWithinAsync(100.Milliseconds());
+                await func.Should(timer).CompleteWithin(100.Milliseconds());
             };
 
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
 
         [Fact]
@@ -205,16 +205,16 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
                 using var _ = new AssertionScope();
-                await func.Should(timer).CompleteWithinAsync(100.Milliseconds()).WithResult(2);
+                await func.Should(timer).CompleteWithin(100.Milliseconds()).WithResult(2);
             };
 
             timer.Complete();
 
             // Assert
-            var assertionTask = action.Should().ThrowAsync<XunitException>()
+            var assertionTask = action.Should().Throw<XunitException>()
                 .WithMessage("Expected*to complete within 100ms.");
 
-            await Awaiting(() => assertionTask).Should().CompleteWithinAsync(200.Seconds());
+            await Awaiting(() => assertionTask).Should().CompleteWithin(200.Seconds());
         }
 
         [Fact]
@@ -233,14 +233,14 @@ public static class TaskOfTAssertionSpecs
                     return taskFactory.Task;
                 };
 
-                return func.Should(timer).CompleteWithinAsync(100.Milliseconds());
+                return func.Should(timer).CompleteWithin(100.Milliseconds());
             };
 
             taskFactory.SetResult(99);
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
 
         [Fact]
@@ -254,14 +254,14 @@ public static class TaskOfTAssertionSpecs
             Func<Task> action = () => taskFactory
                 .Awaiting(t => t.Task)
                 .Should(timer)
-                .CompleteWithinAsync(100.Milliseconds())
+                .CompleteWithin(100.Milliseconds())
                 .WithResult(0);
 
             taskFactory.SetCanceled();
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<OperationCanceledException>();
+            await action.Should().Throw<OperationCanceledException>();
         }
 
         [Fact]
@@ -275,18 +275,41 @@ public static class TaskOfTAssertionSpecs
             Func<Task> action = () => taskFactory
                 .Awaiting(t => t.Task)
                 .Should(timer)
-                .CompleteWithinAsync(100.Milliseconds())
+                .CompleteWithin(100.Milliseconds())
                 .WithResult(0);
 
             taskFactory.SetException(new OperationCanceledException());
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<OperationCanceledException>();
+            await action.Should().Throw<OperationCanceledException>();
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_it_succeeds()
+        {
+            // Arrange
+            var timer = new FakeClock();
+            var taskFactory = new TaskCompletionSource<int>();
+
+            // Act
+            Func<Task> action = async () =>
+            {
+                Func<Task<int>> func = () => taskFactory.Task;
+
+                (await func.Should(timer).CompleteWithinAsync(100.Milliseconds()))
+                    .Which.Should().Be(42);
+            };
+
+            taskFactory.SetResult(42);
+            timer.Complete();
+
+            // Assert
+            await action.Should().NotThrow();
         }
     }
 
-    public class NotThrowAsync
+    public class NotThrow
     {
         [Fact]
         public async Task When_subject_is_null_it_should_fail()
@@ -298,11 +321,11 @@ public static class TaskOfTAssertionSpecs
             Func<Task> testAction = async () =>
             {
                 using var _ = new AssertionScope();
-                await action.Should().NotThrowAsync("we want to test the {0} message", "failure");
+                await action.Should().NotThrow("we want to test the {0} message", "failure");
             };
 
             // Assert
-            await testAction.Should().ThrowAsync<XunitException>()
+            await testAction.Should().Throw<XunitException>()
                 .WithMessage("*because we want to test the failure message*found <null>*")
                 .Where(e => !e.Message.Contains("NullReferenceException"));
         }
@@ -319,7 +342,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                (await func.Should(timer).NotThrowAsync())
+                (await func.Should(timer).NotThrow())
                     .Which.Should().Be(42);
             };
 
@@ -327,7 +350,7 @@ public static class TaskOfTAssertionSpecs
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -342,7 +365,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                (await func.Should(timer).NotThrowAsync())
+                (await func.Should(timer).NotThrow())
                     .Which.Should().Be(10);
             };
 
@@ -350,7 +373,7 @@ public static class TaskOfTAssertionSpecs
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>().WithMessage("*func.Result to be 10*");
+            await action.Should().Throw<XunitException>().WithMessage("*func.Result to be 10*");
         }
 
         [Fact]
@@ -364,16 +387,30 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => throw new AggregateException();
 
-                return func.Should(timer).NotThrowAsync();
+                return func.Should(timer).NotThrow();
             };
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_it_succeeds()
+        {
+            // Arrange
+            Func<Task<int>> subject = () => Task.FromResult(42);
+
+            // Act
+            Func<Task> action = async () =>
+                (await subject.Should().NotThrowAsync()).Which.Should().Be(42);
+
+            // Assert
+            await action.Should().NotThrow();
         }
     }
 
     [Collection("UIFacts")]
-    public class NotThrowAsyncUIFacts
+    public class NotThrowUIFacts
     {
         [UIFact]
         public async Task When_task_does_not_throw_it_should_succeed()
@@ -387,7 +424,7 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => taskFactory.Task;
 
-                (await func.Should(timer).NotThrowAsync())
+                (await func.Should(timer).NotThrow())
                     .Which.Should().Be(42);
             };
 
@@ -395,7 +432,7 @@ public static class TaskOfTAssertionSpecs
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [UIFact]
@@ -409,15 +446,15 @@ public static class TaskOfTAssertionSpecs
             {
                 Func<Task<int>> func = () => throw new AggregateException();
 
-                return func.Should(timer).NotThrowAsync();
+                return func.Should(timer).NotThrow();
             };
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
     }
 
-    public class NotThrowAfterAsync
+    public class NotThrowAfter
     {
         [Fact]
         public async Task When_subject_is_null_it_should_fail()
@@ -432,11 +469,11 @@ public static class TaskOfTAssertionSpecs
             {
                 using var _ = new AssertionScope();
 
-                await action.Should().NotThrowAfterAsync(waitTime, pollInterval, "we want to test the {0} message", "failure");
+                await action.Should().NotThrowAfter(waitTime, pollInterval, "we want to test the {0} message", "failure");
             };
 
             // Assert
-            await testAction.Should().ThrowAsync<XunitException>()
+            await testAction.Should().Throw<XunitException>()
                 .WithMessage("*because we want to test the failure message*found <null>*")
                 .Where(e => !e.Message.Contains("NullReferenceException"));
         }
@@ -452,10 +489,10 @@ public static class TaskOfTAssertionSpecs
             Func<Task<int>> someFunc = () => asyncObject.ReturnTaskInt();
 
             // Act
-            Func<Task> act = () => someFunc.Should().NotThrowAfterAsync(waitTime, pollInterval);
+            Func<Task> act = () => someFunc.Should().NotThrowAfter(waitTime, pollInterval);
 
             // Assert
-            await act.Should().ThrowAsync<ArgumentOutOfRangeException>()
+            await act.Should().Throw<ArgumentOutOfRangeException>()
                 .WithParameterName("waitTime")
                 .WithMessage("*must be non-negative*");
         }
@@ -471,10 +508,10 @@ public static class TaskOfTAssertionSpecs
             Func<Task<int>> someFunc = () => asyncObject.ReturnTaskInt();
 
             // Act
-            Func<Task> act = () => someFunc.Should().NotThrowAfterAsync(waitTime, pollInterval);
+            Func<Task> act = () => someFunc.Should().NotThrowAfter(waitTime, pollInterval);
 
             // Assert
-            await act.Should().ThrowAsync<ArgumentOutOfRangeException>()
+            await act.Should().Throw<ArgumentOutOfRangeException>()
                 .WithParameterName("pollInterval")
                 .WithMessage("*must be non-negative*");
         }
@@ -503,10 +540,10 @@ public static class TaskOfTAssertionSpecs
 
             // Act
             Func<Task> action = () => throwLongerThanWaitTime.Should(clock)
-                .NotThrowAfterAsync(waitTime, pollInterval, "we want to test the {0} message", "failure");
+                .NotThrowAfter(waitTime, pollInterval, "we want to test the {0} message", "failure");
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Did not expect any exceptions after 2s because we want to test the failure message*");
         }
 
@@ -535,16 +572,31 @@ public static class TaskOfTAssertionSpecs
             // Act
             Func<Task> act = async () =>
             {
-                (await throwShorterThanWaitTime.Should(clock).NotThrowAfterAsync(waitTime, pollInterval))
+                (await throwShorterThanWaitTime.Should(clock).NotThrowAfter(waitTime, pollInterval))
                     .Which.Should().Be(42);
             };
 
             // Assert
-            await act.Should().NotThrowAsync();
+            await act.Should().NotThrow();
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_it_succeeds()
+        {
+            // Arrange
+            Func<Task<int>> subject = () => Task.FromResult(42);
+            var clock = new FakeClock();
+
+            // Act
+            Func<Task> action = async () =>
+                (await subject.Should(clock).NotThrowAfterAsync(1.Seconds(), 10.Milliseconds())).Which.Should().Be(42);
+
+            // Assert
+            await action.Should().NotThrow();
         }
     }
 
-    public class NotThrowAfterAsyncUIFacts
+    public class NotThrowAfterUIFacts
     {
         [UIFact]
         public async Task When_exception_is_thrown_before_timeout_it_should_fail()
@@ -570,10 +622,10 @@ public static class TaskOfTAssertionSpecs
 
             // Act
             Func<Task> action = () => throwLongerThanWaitTime.Should(clock)
-                .NotThrowAfterAsync(waitTime, pollInterval, "we want to test the {0} message", "failure");
+                .NotThrowAfter(waitTime, pollInterval, "we want to test the {0} message", "failure");
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Did not expect any exceptions after 2s because we want to test the failure message*");
         }
 
@@ -602,12 +654,12 @@ public static class TaskOfTAssertionSpecs
             // Act
             Func<Task> act = async () =>
             {
-                (await throwShorterThanWaitTime.Should(clock).NotThrowAfterAsync(waitTime, pollInterval))
+                (await throwShorterThanWaitTime.Should(clock).NotThrowAfter(waitTime, pollInterval))
                     .Which.Should().Be(42);
             };
 
             // Assert
-            await act.Should().NotThrowAsync();
+            await act.Should().NotThrow();
         }
     }
 }

@@ -12,8 +12,12 @@ sidebar:
 * Add `AsNonFormattable` extension methods to allow passing "because" arguments without formatting - [#536](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/536)
 
 ### Improvements
-* `ThrowAsync`, `ThrowExactlyAsync` and `ThrowWithinAsync` now return `ExceptionAssertionsTask<TException>`, so that `WithInnerException<TInnerException>` and `WithInnerExceptionExactly<TInnerException>` can be used with a single type parameter, just like their synchronous counterparts - [#592](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/592)
-* Add `AsExceptionAssertionsTask` to continue asserting on a `Task<ExceptionAssertions<TException>>` that none of the `ThrowAsync` assertions produced, such as the result of your own helper method - [#592](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/592)
+* Remove the `Async` suffix from all asynchronous assertions to get a less noisy fluent API - [#TBD](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/TBD)
+  * Use `Throw`, `ThrowExactly`, `ThrowWithin`, `NotThrow`, `NotThrowAfter`, `CompleteWithin` and `NotCompleteWithin` instead.
+  * The methods with the suffix still work, but are hidden from IntelliSense and will be removed in a future version.
+  * As before, asynchronous assertions must be awaited. Note that `Throw`, `ThrowExactly`, `NotThrow` and `NotThrowAfter` now exist for both synchronous and asynchronous code. If a tested method changes from synchronous to asynchronous, existing assertions may still compile, but need an additional `await`.
+* `Throw`, `ThrowExactly` and `ThrowWithin` now return `ExceptionAssertionsTask<TException>`, so that `WithInnerException<TInnerException>` and `WithInnerExceptionExactly<TInnerException>` can be used with a single type parameter, just like their synchronous counterparts - [#592](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/592)
+* Add `AsExceptionAssertionsTask` to continue asserting on a `Task<ExceptionAssertions<TException>>` that none of the `Throw` assertions produced, such as the result of your own helper method - [#592](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/592)
 * The comparison of `WithParameterName` is now case-insensitive - [#610](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/610)
 * Improve performance of numeric assertions - [#666](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/666)
 
@@ -39,7 +43,7 @@ sidebar:
   * `PropertyInfoSelector.ThatHaveGetterAndSetter()`
   * `PropertyInfoSelector.ThatHaveGetterAndNoSetter()`
   * `PropertyInfoSelector.ThatHaveNoGetterAndSetter()`
-* The result of `ThrowAsync`, `ThrowExactlyAsync` and `ThrowWithinAsync` has changed to `ExceptionAssertionsTask<TException>` instead of `Task<ExceptionAssertions<TException>>`. - [#592](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/592)
+* The result of `Throw`, `ThrowExactly` and `ThrowWithin` has changed to `ExceptionAssertionsTask<TException>` instead of `Task<ExceptionAssertions<TException>>`. - [#592](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/592)
   * This allows the use of `WithInnerException` and `WithInnerExceptionExactly` with a single type parameter, just like their synchronous counterparts.
 * Removed the extension methods on `Task<ExceptionAssertions<TException>>` (`WithMessage`, `Where`, `WithInnerException`, `WithInnerExceptionExactly` and `WithParameterName`), since none of the assertions returns that type anymore. - [#592](https://github.com/AwesomeAssertions/AwesomeAssertions/pull/592)
   * Use the members of `ExceptionAssertionsTask<TException>` instead, or `AsExceptionAssertionsTask` when you start from a task of your own.

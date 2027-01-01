@@ -53,9 +53,9 @@ If you're dealing with a `Task`, you can also assert that it completed within a 
 
 ```csharp
 var someAsyncWork = () => SomethingReturningATask();
-await someAsyncWork.Should().CompleteWithinAsync(100.Milliseconds());
-await someAsyncWork.Should().NotCompleteWithinAsync(100.Milliseconds());
-await someAsyncWork.Should().ThrowWithinAsync<InvalidOperationException>(100.Milliseconds());
+await someAsyncWork.Should().CompleteWithin(100.Milliseconds());
+await someAsyncWork.Should().NotCompleteWithin(100.Milliseconds());
+await someAsyncWork.Should().ThrowWithin<InvalidOperationException>(100.Milliseconds());
 ```
 
 If the `Task` is generic and returns a value, you can use that to write a continuing assertion:
@@ -63,7 +63,7 @@ If the `Task` is generic and returns a value, you can use that to write a contin
 ```csharp
 Func<Task<int>> someAsyncFunc;
 
-await someAsyncFunc.Should().CompleteWithinAsync(100.Milliseconds()).WithResult(42);
+await someAsyncFunc.Should().CompleteWithin(100.Milliseconds()).WithResult(42);
 ```
 
 A fully `async` version is available as well.

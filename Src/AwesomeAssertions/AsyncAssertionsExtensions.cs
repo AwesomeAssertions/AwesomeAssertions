@@ -9,7 +9,6 @@ namespace AwesomeAssertions;
 /// </summary>
 public static class AsyncAssertionsExtensions
 {
-#pragma warning disable AV1755 // "Name of async method ... should end with Async"; Async suffix is too noisy in fluent API
     /// <summary>
     /// Asserts that the completed <see cref="Task{TResult}"/> provides the specified result.
     /// </summary>

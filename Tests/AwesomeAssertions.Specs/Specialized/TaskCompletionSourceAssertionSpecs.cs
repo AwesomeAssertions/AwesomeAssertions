@@ -24,12 +24,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).CompleteWithin(1.Seconds());
             subject.SetResult();
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -41,11 +41,11 @@ public class TaskCompletionSourceAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                subject.Should(timer).CompleteWithinAsync(1.Seconds(), "we want to test the {0} message", "failure");
+                subject.Should(timer).CompleteWithin(1.Seconds(), "we want to test the {0} message", "failure");
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Expected subject to complete within 1s because we want to test the failure message.");
         }
 
@@ -56,10 +56,10 @@ public class TaskCompletionSourceAssertionSpecs
             TaskCompletionSource subject = null;
 
             // Act
-            Func<Task> action = () => subject.Should().CompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should().CompleteWithin(1.Seconds());
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Expected subject to complete within 1s, but found <null>.");
         }
 
@@ -72,12 +72,12 @@ public class TaskCompletionSourceAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                subject.Should(timer).NotCompleteWithinAsync(1.Seconds(), "we want to test the {0} message", "failure");
+                subject.Should(timer).NotCompleteWithin(1.Seconds(), "we want to test the {0} message", "failure");
             subject.SetResult();
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("*to not complete within*because we want to test the failure message*");
         }
 
@@ -89,12 +89,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithin(1.Seconds());
             subject.SetCanceled();
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
 
         [Fact]
@@ -105,12 +105,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithin(1.Seconds());
             subject.SetException(new OperationCanceledException());
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
 
         [Fact]
@@ -121,11 +121,11 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithin(1.Seconds());
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -136,10 +136,10 @@ public class TaskCompletionSourceAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                subject.Should().NotCompleteWithinAsync(1.Seconds(), "we want to test the {0} message", "failure");
+                subject.Should().NotCompleteWithin(1.Seconds(), "we want to test the {0} message", "failure");
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Expected subject to not complete within 1s because*failure message, but found <null>.");
         }
 
@@ -153,8 +153,8 @@ public class TaskCompletionSourceAssertionSpecs
             Func<Task> action = () => Task.FromResult(subject.Should().Equals(subject));
 
             // Assert
-            await action.Should().ThrowAsync<NotSupportedException>()
-                .WithMessage("Equals is not part of Awesome Assertions. Did you mean CompleteWithinAsync() instead?");
+            await action.Should().Throw<NotSupportedException>()
+                .WithMessage("Equals is not part of Awesome Assertions. Did you mean CompleteWithin() instead?");
         }
 
         [Fact]
@@ -165,12 +165,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).CompleteWithin(1.Seconds());
             subject.SetCanceled();
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -181,12 +181,43 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).CompleteWithin(1.Seconds());
             subject.SetException(new OperationCanceledException());
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_it_succeeds()
+        {
+            // Arrange
+            var subject = new TaskCompletionSource();
+            var timer = new FakeClock();
+
+            // Act
+            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds());
+            subject.SetResult();
+            timer.Complete();
+
+            // Assert
+            await action.Should().NotThrow();
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_to_validate_to_not_complete_it_succeeds()
+        {
+            // Arrange
+            var subject = new TaskCompletionSource();
+            var timer = new FakeClock();
+
+            // Act
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            timer.Complete();
+
+            // Assert
+            await action.Should().NotThrow();
         }
     }
 #endif
@@ -201,12 +232,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).CompleteWithin(1.Seconds());
             subject.SetResult(true);
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -217,12 +248,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds()).WithResult(false);
+            Func<Task> action = () => subject.Should(timer).CompleteWithin(1.Seconds()).WithResult(false);
             subject.SetCanceled();
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<OperationCanceledException>();
+            await action.Should().Throw<OperationCanceledException>();
         }
 
         [Fact]
@@ -233,12 +264,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds()).WithResult(false);
+            Func<Task> action = () => subject.Should(timer).CompleteWithin(1.Seconds()).WithResult(false);
             subject.SetException(new OperationCanceledException());
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<OperationCanceledException>();
+            await action.Should().Throw<OperationCanceledException>();
         }
 
         [Fact]
@@ -249,12 +280,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = async () => (await subject.Should(timer).CompleteWithinAsync(1.Seconds())).Which.Should().Be(42);
+            Func<Task> action = async () => (await subject.Should(timer).CompleteWithin(1.Seconds())).Which.Should().Be(42);
             subject.SetResult(42);
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -265,12 +296,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).CompleteWithinAsync(1.Seconds()).WithResult(42);
+            Func<Task> action = () => subject.Should(timer).CompleteWithin(1.Seconds()).WithResult(42);
             subject.SetResult(42);
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -282,13 +313,13 @@ public class TaskCompletionSourceAssertionSpecs
 
             // Act
             Func<Task> action = async () =>
-                (await testSubject.Should(timer).CompleteWithinAsync(1.Seconds())).Which.Should().Be(42);
+                (await testSubject.Should(timer).CompleteWithin(1.Seconds())).Which.Should().Be(42);
 
             testSubject.SetResult(99);
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Expected *testSubject* to be 42, but found 99 (difference of 57).");
         }
 
@@ -300,12 +331,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => testSubject.Should(timer).CompleteWithinAsync(1.Seconds()).WithResult(42);
+            Func<Task> action = () => testSubject.Should(timer).CompleteWithin(1.Seconds()).WithResult(42);
             testSubject.SetResult(99);
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Expected testSubject.Result to be 42, but found 99.");
         }
 
@@ -318,11 +349,11 @@ public class TaskCompletionSourceAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                subject.Should(timer).CompleteWithinAsync(1.Seconds(), "we want to test the {0} message", "failure");
+                subject.Should(timer).CompleteWithin(1.Seconds(), "we want to test the {0} message", "failure");
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Expected subject to complete within 1s because we want to test the failure message.");
         }
 
@@ -333,10 +364,10 @@ public class TaskCompletionSourceAssertionSpecs
             TaskCompletionSource<bool> subject = null;
 
             // Act
-            Func<Task> action = () => subject.Should().CompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should().CompleteWithin(1.Seconds());
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Expected subject to complete within 1s, but found <null>.");
         }
 
@@ -349,12 +380,12 @@ public class TaskCompletionSourceAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                subject.Should(timer).NotCompleteWithinAsync(1.Seconds(), "we want to test the {0} message", "failure");
+                subject.Should(timer).NotCompleteWithin(1.Seconds(), "we want to test the {0} message", "failure");
             subject.SetResult(true);
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Did not expect*to complete within*because we want to test the failure message*");
         }
 
@@ -366,12 +397,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithin(1.Seconds());
             subject.SetCanceled();
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
 
         [Fact]
@@ -382,12 +413,12 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithin(1.Seconds());
             subject.SetException(new OperationCanceledException());
             timer.Complete();
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>();
+            await action.Should().Throw<XunitException>();
         }
 
         [Fact]
@@ -398,11 +429,11 @@ public class TaskCompletionSourceAssertionSpecs
             var timer = new FakeClock();
 
             // Act
-            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithin(1.Seconds());
             timer.Complete();
 
             // Assert
-            await action.Should().NotThrowAsync();
+            await action.Should().NotThrow();
         }
 
         [Fact]
@@ -413,10 +444,10 @@ public class TaskCompletionSourceAssertionSpecs
 
             // Act
             Func<Task> action = () =>
-                subject.Should().NotCompleteWithinAsync(1.Seconds(), "we want to test the {0} message", "failure");
+                subject.Should().NotCompleteWithin(1.Seconds(), "we want to test the {0} message", "failure");
 
             // Assert
-            await action.Should().ThrowAsync<XunitException>()
+            await action.Should().Throw<XunitException>()
                 .WithMessage("Did not expect subject to complete within 1s because*failure message, but found <null>.");
         }
 
@@ -430,8 +461,41 @@ public class TaskCompletionSourceAssertionSpecs
             Func<Task<bool>> action = () => Task.FromResult(subject.Should().Equals(subject));
 
             // Assert
-            await action.Should().ThrowAsync<NotSupportedException>()
-                .WithMessage("Equals is not part of Awesome Assertions. Did you mean CompleteWithinAsync() instead?");
+            await action.Should().Throw<NotSupportedException>()
+                .WithMessage("Equals is not part of Awesome Assertions. Did you mean CompleteWithin() instead?");
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_it_succeeds()
+        {
+            // Arrange
+            var subject = new TaskCompletionSource<int>();
+            var timer = new FakeClock();
+
+            // Act
+            Func<Task> action = async () =>
+                (await subject.Should(timer).CompleteWithinAsync(1.Seconds())).Which.Should().Be(42);
+
+            subject.SetResult(42);
+            timer.Complete();
+
+            // Assert
+            await action.Should().NotThrow();
+        }
+
+        [Fact]
+        public async Task When_using_obsolete_version_to_validate_to_not_complete_it_succeeds()
+        {
+            // Arrange
+            var subject = new TaskCompletionSource<bool>();
+            var timer = new FakeClock();
+
+            // Act
+            Func<Task> action = () => subject.Should(timer).NotCompleteWithinAsync(1.Seconds());
+            timer.Complete();
+
+            // Assert
+            await action.Should().NotThrow();
         }
     }
 }

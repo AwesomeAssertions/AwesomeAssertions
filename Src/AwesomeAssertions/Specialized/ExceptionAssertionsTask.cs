@@ -10,7 +10,7 @@ namespace AwesomeAssertions.Specialized;
 
 /// <summary>
 /// Represents the awaitable outcome of an asynchronous exception assertion, such as
-/// <see cref="AsyncFunctionAssertions{TTask,TAssertions}.ThrowAsync{TException}"/>.
+/// <see cref="AsyncFunctionAssertions{TTask,TAssertions}.Throw{TException}"/>.
 /// </summary>
 /// <typeparam name="TException">The type of the thrown exception.</typeparam>
 /// <remarks>
@@ -69,7 +69,7 @@ public sealed class ExceptionAssertionsTask<TException>
     /// Gets an awaiter used to await the <see cref="ExceptionAssertions{TException}"/> of the thrown exception.
     /// </summary>
     /// <remarks>
-    /// This is what makes the assertion awaitable, as in <c>await action.Should().ThrowAsync&lt;TException&gt;()</c>.
+    /// This is what makes the assertion awaitable, as in <c>await action.Should().Throw&lt;TException&gt;()</c>.
     /// It satisfies the awaitable pattern the compiler looks for by convention; no interface is involved.
     /// </remarks>
     public TaskAwaiter<ExceptionAssertions<TException>> GetAwaiter() => task.GetAwaiter();

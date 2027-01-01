@@ -26,7 +26,7 @@ public class TaskCompletionSourceAssertionsBase
     /// <inheritdoc/>
     [SuppressMessage("Design", "CA1065:Do not raise exceptions in unexpected locations")]
     public override bool Equals(object obj) =>
-        throw new NotSupportedException("Equals is not part of Awesome Assertions. Did you mean CompleteWithinAsync() instead?");
+        throw new NotSupportedException("Equals is not part of Awesome Assertions. Did you mean CompleteWithin() instead?");
 
     /// <summary>
     ///     Monitors the specified task whether it completes withing the remaining time span.

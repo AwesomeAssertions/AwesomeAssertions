@@ -2930,12 +2930,21 @@ namespace AwesomeAssertions.Specialized
     {
         protected AsyncFunctionAssertions(System.Func<TTask> subject, AwesomeAssertions.Specialized.IExtractExceptions extractor, AwesomeAssertions.Execution.AssertionChain assertionChain, AwesomeAssertions.Common.IClock clock) { }
         protected override string Identifier { get; }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<TAssertions>> NotCompleteWithin(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<TAssertions>> NotCompleteWithinAsync(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<TAssertions>> NotThrow<TException>([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+            where TException : System.Exception { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<TAssertions>> NotThrowAsync<TException>([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+            where TException : System.Exception { }
+        public AwesomeAssertions.Specialized.ExceptionAssertionsTask<TException> Throw<TException>([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
             where TException : System.Exception { }
         public AwesomeAssertions.Specialized.ExceptionAssertionsTask<TException> ThrowAsync<TException>([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
             where TException : System.Exception { }
+        public AwesomeAssertions.Specialized.ExceptionAssertionsTask<TException> ThrowExactly<TException>([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+            where TException : System.Exception { }
         public AwesomeAssertions.Specialized.ExceptionAssertionsTask<TException> ThrowExactlyAsync<TException>([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+            where TException : System.Exception { }
+        public AwesomeAssertions.Specialized.ExceptionAssertionsTask<TException> ThrowWithin<TException>(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
             where TException : System.Exception { }
         public AwesomeAssertions.Specialized.ExceptionAssertionsTask<TException> ThrowWithinAsync<TException>(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
             where TException : System.Exception { }
@@ -3037,7 +3046,10 @@ namespace AwesomeAssertions.Specialized
     {
         public GenericAsyncFunctionAssertions(System.Func<System.Threading.Tasks.Task<TResult>> subject, AwesomeAssertions.Specialized.IExtractExceptions extractor, AwesomeAssertions.Execution.AssertionChain assertionChain) { }
         public GenericAsyncFunctionAssertions(System.Func<System.Threading.Tasks.Task<TResult>> subject, AwesomeAssertions.Specialized.IExtractExceptions extractor, AwesomeAssertions.Execution.AssertionChain assertionChain, AwesomeAssertions.Common.IClock clock) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.GenericAsyncFunctionAssertions<TResult>, TResult>> CompleteWithin(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.GenericAsyncFunctionAssertions<TResult>, TResult>> CompleteWithinAsync(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.GenericAsyncFunctionAssertions<TResult>, TResult>> NotThrow([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.GenericAsyncFunctionAssertions<TResult>, TResult>> NotThrowAfter(System.TimeSpan waitTime, System.TimeSpan pollInterval, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.GenericAsyncFunctionAssertions<TResult>, TResult>> NotThrowAfterAsync(System.TimeSpan waitTime, System.TimeSpan pollInterval, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.GenericAsyncFunctionAssertions<TResult>, TResult>> NotThrowAsync([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
     }
@@ -3054,7 +3066,10 @@ namespace AwesomeAssertions.Specialized
     {
         public NonGenericAsyncFunctionAssertions(System.Func<System.Threading.Tasks.Task> subject, AwesomeAssertions.Specialized.IExtractExceptions extractor, AwesomeAssertions.Execution.AssertionChain assertionChain) { }
         public NonGenericAsyncFunctionAssertions(System.Func<System.Threading.Tasks.Task> subject, AwesomeAssertions.Specialized.IExtractExceptions extractor, AwesomeAssertions.Execution.AssertionChain assertionChain, AwesomeAssertions.Common.IClock clock) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.NonGenericAsyncFunctionAssertions>> CompleteWithin(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.NonGenericAsyncFunctionAssertions>> CompleteWithinAsync(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.NonGenericAsyncFunctionAssertions>> NotThrow([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.NonGenericAsyncFunctionAssertions>> NotThrowAfter(System.TimeSpan waitTime, System.TimeSpan pollInterval, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.NonGenericAsyncFunctionAssertions>> NotThrowAfterAsync(System.TimeSpan waitTime, System.TimeSpan pollInterval, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.NonGenericAsyncFunctionAssertions>> NotThrowAsync([System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
     }
@@ -3063,7 +3078,9 @@ namespace AwesomeAssertions.Specialized
         public TaskCompletionSourceAssertions(System.Threading.Tasks.TaskCompletionSource tcs, AwesomeAssertions.Execution.AssertionChain assertionChain) { }
         public TaskCompletionSourceAssertions(System.Threading.Tasks.TaskCompletionSource tcs, AwesomeAssertions.Execution.AssertionChain assertionChain, AwesomeAssertions.Common.IClock clock) { }
         public AwesomeAssertions.Execution.AssertionChain CurrentAssertionChain { get; }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions>> CompleteWithin(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions>> CompleteWithinAsync(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions>> NotCompleteWithin(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions>> NotCompleteWithinAsync(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
     }
     public class TaskCompletionSourceAssertionsBase
@@ -3076,7 +3093,9 @@ namespace AwesomeAssertions.Specialized
         public TaskCompletionSourceAssertions(System.Threading.Tasks.TaskCompletionSource<T> tcs, AwesomeAssertions.Execution.AssertionChain assertionChain) { }
         public TaskCompletionSourceAssertions(System.Threading.Tasks.TaskCompletionSource<T> tcs, AwesomeAssertions.Execution.AssertionChain assertionChain, AwesomeAssertions.Common.IClock clock) { }
         public AwesomeAssertions.Execution.AssertionChain CurrentAssertionChain { get; }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions<T>, T>> CompleteWithin(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndWhichConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions<T>, T>> CompleteWithinAsync(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
+        public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions<T>>> NotCompleteWithin(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
         public System.Threading.Tasks.Task<AwesomeAssertions.AndConstraint<AwesomeAssertions.Specialized.TaskCompletionSourceAssertions<T>>> NotCompleteWithinAsync(System.TimeSpan timeSpan, [System.Diagnostics.CodeAnalysis.StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs) { }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using AwesomeAssertions.Common;
@@ -61,7 +62,7 @@ public class TaskCompletionSourceAssertions : TaskCompletionSourceAssertionsBase
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndConstraint<TaskCompletionSourceAssertions>> CompleteWithinAsync(
+    public async Task<AndConstraint<TaskCompletionSourceAssertions>> CompleteWithin(
         TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
     {
         CurrentAssertionChain
@@ -82,6 +83,25 @@ public class TaskCompletionSourceAssertions : TaskCompletionSourceAssertionsBase
     }
 
     /// <summary>
+    /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource"/> will complete within the specified time.
+    /// </summary>
+    /// <param name="timeSpan">The allowed time span for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="CompleteWithin"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndConstraint<TaskCompletionSourceAssertions>> CompleteWithinAsync(
+        TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        => CompleteWithin(timeSpan, because, becauseArgs);
+
+    /// <summary>
     /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource"/> will not complete within the specified time.
     /// </summary>
     /// <param name="timeSpan">The time span to wait for the operation.</param>
@@ -92,7 +112,7 @@ public class TaskCompletionSourceAssertions : TaskCompletionSourceAssertionsBase
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndConstraint<TaskCompletionSourceAssertions>> NotCompleteWithinAsync(
+    public async Task<AndConstraint<TaskCompletionSourceAssertions>> NotCompleteWithin(
         TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
     {
         CurrentAssertionChain
@@ -111,6 +131,25 @@ public class TaskCompletionSourceAssertions : TaskCompletionSourceAssertionsBase
 
         return new AndConstraint<TaskCompletionSourceAssertions>(this);
     }
+
+    /// <summary>
+    /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource"/> will not complete within the specified time.
+    /// </summary>
+    /// <param name="timeSpan">The time span to wait for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="NotCompleteWithin"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndConstraint<TaskCompletionSourceAssertions>> NotCompleteWithinAsync(
+        TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        => NotCompleteWithin(timeSpan, because, becauseArgs);
 }
 #endif
 
@@ -165,7 +204,7 @@ public class TaskCompletionSourceAssertions<T> : TaskCompletionSourceAssertionsB
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndWhichConstraint<TaskCompletionSourceAssertions<T>, T>> CompleteWithinAsync(
+    public async Task<AndWhichConstraint<TaskCompletionSourceAssertions<T>, T>> CompleteWithin(
         TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
     {
         CurrentAssertionChain
@@ -192,6 +231,25 @@ public class TaskCompletionSourceAssertions<T> : TaskCompletionSourceAssertionsB
     }
 
     /// <summary>
+    /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource{T}"/> will complete within the specified time.
+    /// </summary>
+    /// <param name="timeSpan">The allowed time span for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="CompleteWithin"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndWhichConstraint<TaskCompletionSourceAssertions<T>, T>> CompleteWithinAsync(
+        TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        => CompleteWithin(timeSpan, because, becauseArgs);
+
+    /// <summary>
     /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource{T}"/> will not complete within the specified time.
     /// </summary>
     /// <param name="timeSpan">The time span to wait for the operation.</param>
@@ -202,7 +260,7 @@ public class TaskCompletionSourceAssertions<T> : TaskCompletionSourceAssertionsB
     /// <param name="becauseArgs">
     /// Zero or more objects to format using the placeholders in <paramref name="because" />.
     /// </param>
-    public async Task<AndConstraint<TaskCompletionSourceAssertions<T>>> NotCompleteWithinAsync(
+    public async Task<AndConstraint<TaskCompletionSourceAssertions<T>>> NotCompleteWithin(
         TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
     {
         CurrentAssertionChain
@@ -222,4 +280,23 @@ public class TaskCompletionSourceAssertions<T> : TaskCompletionSourceAssertionsB
 
         return new AndConstraint<TaskCompletionSourceAssertions<T>>(this);
     }
+
+    /// <summary>
+    /// Asserts that the <see cref="Task"/> of the current <see cref="TaskCompletionSource{T}"/> will not complete within the specified time.
+    /// </summary>
+    /// <param name="timeSpan">The time span to wait for the operation.</param>
+    /// <param name="because">
+    /// A formatted phrase as is supported by <see cref="string.Format(string,object[])" /> explaining why the assertion
+    /// is needed. If the phrase does not start with the word <i>because</i>, it is prepended automatically.
+    /// </param>
+    /// <param name="becauseArgs">
+    /// Zero or more objects to format using the placeholders in <paramref name="because" />.
+    /// </param>
+    /// <remarks>
+    /// This method is obsolete and will be removed in a future version. Use <see cref="NotCompleteWithin"/> instead.
+    /// </remarks>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Task<AndConstraint<TaskCompletionSourceAssertions<T>>> NotCompleteWithinAsync(
+        TimeSpan timeSpan, [StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+        => NotCompleteWithin(timeSpan, because, becauseArgs);
 }

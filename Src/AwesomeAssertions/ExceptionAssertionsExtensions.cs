@@ -24,7 +24,7 @@ public static class ExceptionAssertionsExtensions
     /// <typeparam name="TException">The type of the thrown exception.</typeparam>
     /// <param name="task">The task providing the <see cref="ExceptionAssertions{TException}"/> to continue on.</param>
     /// <remarks>
-    /// Needed to continue on a <see cref="Task{TResult}"/> that one of the <c>ThrowAsync</c> assertions did not
+    /// Needed to continue on a <see cref="Task{TResult}"/> that one of the <c>Throw</c> assertions did not
     /// produce, such as the outcome of your own helper method. Unlike the constructor of
     /// <see cref="ExceptionAssertionsTask{TException}"/>, this infers <typeparamref name="TException"/>, so it does
     /// not have to be spelled out.
